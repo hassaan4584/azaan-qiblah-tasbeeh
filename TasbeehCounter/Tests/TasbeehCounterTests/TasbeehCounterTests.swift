@@ -5,6 +5,7 @@
 //  Created by Hassaan Fayyaz Ahmed on 20.05.26.
 //
 
+import Foundation
 import Testing
 @testable import TasbeehCounter
 
@@ -36,13 +37,24 @@ struct TasbeehCounterTests {
 }
 
 private final class InMemoryTasbeehPersistence: TasbeehPersisting, @unchecked Sendable {
-    var savedTasbeehs: [TasbeehItem] = []
+    private let lock = NSLock()
+    private var tasbeehs: [TasbeehItem] = []
+
+    var savedTasbeehs: [TasbeehItem] {
+        lock.withLock {
+            tasbeehs
+        }
+    }
 
     func loadTasbeehs() throws -> [TasbeehItem] {
-        savedTasbeehs
+        lock.withLock {
+            tasbeehs
+        }
     }
 
     func saveTasbeehs(_ tasbeehs: [TasbeehItem]) throws {
-        savedTasbeehs = tasbeehs
+        lock.withLock {
+            self.tasbeehs = tasbeehs
+        }
     }
 }

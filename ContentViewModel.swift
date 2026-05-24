@@ -5,10 +5,12 @@
 //  Created by Hassaan Fayyaz Ahmed on 20.05.26.
 //
 
-import Combine
 import Foundation
+import Observation
 
-final class ContentViewModel: ObservableObject {
+@MainActor
+@Observable
+final class ContentViewModel {
     let tabs: [AppTab] = AppTab.allCases
 }
 

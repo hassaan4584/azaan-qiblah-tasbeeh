@@ -5,14 +5,16 @@
 //  Created by Hassaan Fayyaz Ahmed on 20.05.26.
 //
 
-import Combine
 import Foundation
+import Observation
 
 #if canImport(QiblaFinder)
 import QiblaFinder
 #endif
 
-final class QiblaDirectionTabViewModel: ObservableObject {
+@MainActor
+@Observable
+final class QiblaDirectionTabViewModel {
     let navigationTitle = "Qibla Direction"
     let introTitle = "Find Qibla Direction"
     let findButtonTitle = "Find Direction"

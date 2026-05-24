@@ -5,8 +5,8 @@
 //  Created by Hassaan Fayyaz Ahmed on 20.05.26.
 //
 
-import Combine
 import Foundation
+import Observation
 
 public protocol TasbeehPersisting: Sendable {
     func loadTasbeehs() throws -> [TasbeehItem]
@@ -46,9 +46,10 @@ public struct TasbeehFilePersistence: TasbeehPersisting {
 }
 
 @MainActor
-public final class TasbeehStore: ObservableObject {
-    @Published public private(set) var tasbeehs: [TasbeehItem]
-    @Published public private(set) var persistenceError: String?
+@Observable
+public final class TasbeehStore {
+    public private(set) var tasbeehs: [TasbeehItem]
+    public private(set) var persistenceError: String?
 
     private let persistence: any TasbeehPersisting
 
