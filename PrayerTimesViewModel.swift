@@ -5,31 +5,33 @@
 //  Created by Hassaan Fayyaz Ahmed on 20.05.26.
 //
 
-import Combine
 import Foundation
+import Observation
 
 @MainActor
-final class PrayerTimesViewModel: ObservableObject {
-    @Published var calculationMethodRawValue: String {
+@Observable
+final class PrayerTimesViewModel {
+    var calculationMethodRawValue: String {
         didSet { save(calculationMethodRawValue, forKey: Self.calculationMethodKey) }
     }
-    @Published var notificationSoundRawValue: String {
+    var notificationSoundRawValue: String {
         didSet { save(notificationSoundRawValue, forKey: Self.notificationSoundKey) }
     }
-    @Published var enabledNotificationsRawValue: String {
+    var enabledNotificationsRawValue: String {
         didSet { save(enabledNotificationsRawValue, forKey: Self.enabledNotificationsKey) }
     }
-    @Published var latitude: Double {
+    var latitude: Double {
         didSet { save(latitude, forKey: Self.latitudeKey) }
     }
-    @Published var longitude: Double {
+    var longitude: Double {
         didSet { save(longitude, forKey: Self.longitudeKey) }
     }
-    @Published var locationName: String {
+    var locationName: String {
         didSet { save(locationName, forKey: Self.locationNameKey) }
     }
-    @Published var showingSettings = false
-    @Published var notificationErrorMessage: String?
+    var showingSettings = false
+    var isShowingNotificationError = false
+    var notificationErrorMessage: String?
 
     private static let calculationMethodKey = "prayer.calculationMethod"
     private static let notificationSoundKey = "prayer.notificationSound"
@@ -105,6 +107,7 @@ final class PrayerTimesViewModel: ObservableObject {
     }
 
     func clearNotificationError() {
+        isShowingNotificationError = false
         notificationErrorMessage = nil
     }
 
@@ -122,6 +125,7 @@ final class PrayerTimesViewModel: ObservableObject {
             let granted = await PrayerNotificationManager.shared.requestAuthorizationIfNeeded()
             guard granted else {
                 notificationErrorMessage = "Turn on notifications in Settings to receive Azaan reminders."
+                isShowingNotificationError = true
                 return
             }
 

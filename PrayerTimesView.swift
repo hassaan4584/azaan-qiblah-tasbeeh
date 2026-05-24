@@ -8,9 +8,11 @@
 import SwiftUI
 
 struct PrayerTimesView: View {
-    @StateObject private var viewModel = PrayerTimesViewModel()
+    @State private var viewModel = PrayerTimesViewModel()
 
     var body: some View {
+        @Bindable var viewModel = viewModel
+
         NavigationStack {
             TimelineView(.periodic(from: .now, by: 30)) { timeline in
                 PrayerScheduleContent(
@@ -41,8 +43,8 @@ struct PrayerTimesView: View {
                     locationName: $viewModel.locationName
                 )
             }
-            .alert("Notifications Not Enabled", isPresented: notificationErrorBinding) {
-                Button("OK", role: .cancel) {}
+            .alert("Notifications Not Enabled", isPresented: $viewModel.isShowingNotificationError) {
+                Button("OK", role: .cancel, action: viewModel.clearNotificationError)
             } message: {
                 Text(viewModel.notificationErrorMessage ?? "Notification permission was not granted.")
             }
@@ -50,17 +52,6 @@ struct PrayerTimesView: View {
                 await viewModel.rescheduleNotifications()
             }
         }
-    }
-
-    private var notificationErrorBinding: Binding<Bool> {
-        Binding(
-            get: { viewModel.notificationErrorMessage != nil },
-            set: { isPresented in
-                if !isPresented {
-                    viewModel.clearNotificationError()
-                }
-            }
-        )
     }
 }
 

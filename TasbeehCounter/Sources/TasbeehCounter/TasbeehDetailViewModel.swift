@@ -5,29 +5,23 @@
 //  Created by Hassaan Fayyaz Ahmed on 20.05.26.
 //
 
-import Combine
 import Foundation
+import Observation
 
 @MainActor
-final class TasbeehDetailViewModel: ObservableObject {
-    @Published var title = ""
-    @Published var maxCountEnabled = false
-    @Published var maxCount = 33
+@Observable
+final class TasbeehDetailViewModel {
+    var title = ""
+    var maxCountEnabled = false
+    var maxCount = 33
 
     private let store: TasbeehStore
     private let tasbeehID: UUID
     private var didLoadDraft = false
-    private var cancellables: Set<AnyCancellable> = []
 
     init(store: TasbeehStore, tasbeehID: UUID) {
         self.store = store
         self.tasbeehID = tasbeehID
-
-        store.objectWillChange
-            .sink { [weak self] _ in
-                self?.objectWillChange.send()
-            }
-            .store(in: &cancellables)
     }
 
     var tasbeeh: TasbeehItem? {

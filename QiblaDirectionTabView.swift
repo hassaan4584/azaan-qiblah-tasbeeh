@@ -12,7 +12,7 @@ import QiblaFinder
 #endif
 
 struct QiblaDirectionTabView: View {
-    @StateObject private var viewModel = QiblaDirectionTabViewModel()
+    @State private var viewModel = QiblaDirectionTabViewModel()
 
     var body: some View {
         #if canImport(QiblaFinder)

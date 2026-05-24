@@ -5,14 +5,16 @@
 //  Created by Hassaan Fayyaz Ahmed on 20.05.26.
 //
 
-import Combine
 import Foundation
+import Observation
 
 #if canImport(TasbeehCounter)
 import TasbeehCounter
 #endif
 
-final class TasbeehTabViewModel: ObservableObject {
+@MainActor
+@Observable
+final class TasbeehTabViewModel {
     let navigationTitle = "Tasbeeh"
     let systemImage = "circle.grid.2x2"
     let unavailableTitle = "TasbeehCounter Package"

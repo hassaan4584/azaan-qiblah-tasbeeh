@@ -12,7 +12,7 @@ import TasbeehCounter
 #endif
 
 struct TasbeehTabView: View {
-    @StateObject private var viewModel = TasbeehTabViewModel()
+    @State private var viewModel = TasbeehTabViewModel()
 
     var body: some View {
         #if canImport(TasbeehCounter)

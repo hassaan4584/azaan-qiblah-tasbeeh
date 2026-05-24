@@ -8,12 +8,14 @@
 import AVFoundation
 import CoreLocation
 import Foundation
+import Observation
 
 @MainActor
-final class QiblaFinderViewModel: NSObject, ObservableObject {
-    @Published private(set) var phase: QiblaFinderPhase = .idle
-    @Published private(set) var snapshot: QiblaDirectionSnapshot?
-    @Published private(set) var cameraPermissionGranted = false
+@Observable
+final class QiblaFinderViewModel: NSObject {
+    private(set) var phase: QiblaFinderPhase = .idle
+    private(set) var snapshot: QiblaDirectionSnapshot?
+    private(set) var cameraPermissionGranted = false
 
     private let configuration: QiblaFinderConfiguration
     private let locationManager = CLLocationManager()

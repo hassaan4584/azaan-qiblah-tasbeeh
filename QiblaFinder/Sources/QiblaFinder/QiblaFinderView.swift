@@ -9,7 +9,7 @@ import SwiftUI
 
 public struct QiblaFinderView: View {
     @AppStorage private var hasCompletedIntro: Bool
-    @StateObject private var viewModel: QiblaFinderViewModel
+    @State private var viewModel: QiblaFinderViewModel
 
     private let configuration: QiblaFinderConfiguration
 
@@ -19,8 +19,8 @@ public struct QiblaFinderView: View {
             wrappedValue: false,
             configuration.introCompletionStorageKey
         )
-        self._viewModel = StateObject(
-            wrappedValue: QiblaFinderViewModel(configuration: configuration)
+        self._viewModel = State(
+            initialValue: QiblaFinderViewModel(configuration: configuration)
         )
     }
 
