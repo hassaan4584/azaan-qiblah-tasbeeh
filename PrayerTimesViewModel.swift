@@ -30,12 +30,21 @@ final class PrayerTimesViewModel {
     var locationName: String {
         didSet { save(locationName, forKey: Self.locationNameKey) }
     }
+    var selectedCityTimeZoneIdentifier: String {
+        didSet { save(selectedCityTimeZoneIdentifier, forKey: Self.selectedCityTimeZoneKey) }
+    }
+    var usesSelectedCityTimeZone: Bool {
+        didSet { save(usesSelectedCityTimeZone, forKey: Self.usesSelectedCityTimeZoneKey) }
+    }
     var showingSettings = false
     var isShowingNotificationError = false
     var notificationErrorMessage: String?
     var isShowingLocationError = false
     var locationErrorMessage: String?
     private(set) var isLoadingCurrentCity = false
+    private(set) var isSearchingCity = false
+    private(set) var citySearchResults: [PrayerCitySearchResult] = []
+    private(set) var citySearchErrorMessage: String?
 
     private static let calculationMethodKey = "prayer.calculationMethod"
     private static let notificationSoundKey = "prayer.notificationSound"
@@ -43,10 +52,14 @@ final class PrayerTimesViewModel {
     private static let latitudeKey = "prayer.latitude"
     private static let longitudeKey = "prayer.longitude"
     private static let locationNameKey = "prayer.locationName"
+    private static let selectedCityTimeZoneKey = "prayer.selectedCityTimeZone"
+    private static let usesSelectedCityTimeZoneKey = "prayer.usesSelectedCityTimeZone"
 
     private let userDefaults: UserDefaults
     private let locationProvider: UserLocationProvider
     private let geocoder = CLGeocoder()
+    private let citySearchGeocoder = CLGeocoder()
+    private var citySearchGeneration = 0
 
     init(
         userDefaults: UserDefaults = .standard,
@@ -63,6 +76,8 @@ final class PrayerTimesViewModel {
         self.latitude = savedLatitude ?? 21.4225
         self.longitude = savedLongitude ?? 39.8262
         self.locationName = userDefaults.string(forKey: Self.locationNameKey) ?? "Makkah"
+        self.selectedCityTimeZoneIdentifier = userDefaults.string(forKey: Self.selectedCityTimeZoneKey) ?? "Asia/Riyadh"
+        self.usesSelectedCityTimeZone = userDefaults.object(forKey: Self.usesSelectedCityTimeZoneKey) as? Bool ?? false
     }
 
     var calculationMethod: PrayerCalculationMethod {
@@ -93,13 +108,31 @@ final class PrayerTimesViewModel {
         PrayerCoordinates(latitude: latitude, longitude: longitude)
     }
 
+    var selectedCityTimeZone: TimeZone? {
+        TimeZone(identifier: selectedCityTimeZoneIdentifier)
+    }
+
+    var scheduleTimeZone: TimeZone {
+        guard usesSelectedCityTimeZone, let selectedCityTimeZone else {
+            return .current
+        }
+
+        return selectedCityTimeZone
+    }
+
+    var scheduleTimeZoneDisplayName: String {
+        Self.displayName(for: scheduleTimeZone)
+    }
+
     var rescheduleKey: String {
         [
             calculationMethodRawValue,
             notificationSoundRawValue,
             enabledNotificationsRawValue,
             latitude.formatted(),
-            longitude.formatted()
+            longitude.formatted(),
+            selectedCityTimeZoneIdentifier,
+            usesSelectedCityTimeZone.description
         ].joined(separator: "|")
     }
 
@@ -108,7 +141,7 @@ final class PrayerTimesViewModel {
             for: date,
             coordinates: coordinates,
             method: calculationMethod,
-            timeZone: .current
+            timeZone: scheduleTimeZone
         )
     }
 
@@ -147,6 +180,26 @@ final class PrayerTimesViewModel {
         }
     }
 
+    func searchCities(matching query: String) {
+        let trimmedQuery = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmedQuery.isEmpty else {
+            clearCitySearchResults()
+            return
+        }
+
+        Task {
+            await updateCitySearchResults(matching: trimmedQuery)
+        }
+    }
+
+    func clearCitySearchResults() {
+        citySearchGeneration += 1
+        citySearchGeocoder.cancelGeocode()
+        isSearchingCity = false
+        citySearchResults = []
+        citySearchErrorMessage = nil
+    }
+
     func toggleNotification(for prayer: Prayer) {
         Task {
             var updatedPrayers = enabledNotifications
@@ -175,11 +228,20 @@ final class PrayerTimesViewModel {
         await rescheduleNotifications(enabledPrayers: enabledNotifications)
     }
 
-    func saveLocation(name: String, latitude: Double, longitude: Double) {
+    func saveLocation(
+        name: String,
+        latitude: Double,
+        longitude: Double,
+        timeZoneIdentifier: String? = nil
+    ) {
         let trimmedName = name.trimmingCharacters(in: .whitespacesAndNewlines)
         self.locationName = trimmedName.isEmpty ? "Custom Location" : trimmedName
         self.latitude = min(max(latitude, -90.0), 90.0)
         self.longitude = min(max(longitude, -180.0), 180.0)
+
+        if let timeZoneIdentifier {
+            self.selectedCityTimeZoneIdentifier = timeZoneIdentifier
+        }
     }
 
     private func updateCurrentCity() async {
@@ -189,12 +251,13 @@ final class PrayerTimesViewModel {
         do {
             let location = try await locationProvider.requestCurrentLocation()
             try Task.checkCancellation()
-            let cityName = try await reverseGeocodeCityName(for: location)
+            let cityDetails = try await reverseGeocodeCityDetails(for: location)
             try Task.checkCancellation()
             saveLocation(
-                name: cityName,
+                name: cityDetails.name,
                 latitude: location.coordinate.latitude,
-                longitude: location.coordinate.longitude
+                longitude: location.coordinate.longitude,
+                timeZoneIdentifier: cityDetails.timeZoneIdentifier
             )
         } catch is CancellationError {
             geocoder.cancelGeocode()
@@ -206,7 +269,7 @@ final class PrayerTimesViewModel {
         isLoadingCurrentCity = false
     }
 
-    private func reverseGeocodeCityName(for location: CLLocation) async throws -> String {
+    private func reverseGeocodeCityDetails(for location: CLLocation) async throws -> (name: String, timeZoneIdentifier: String?) {
         try await withCheckedThrowingContinuation { continuation in
             geocoder.reverseGeocodeLocation(location) { placemarks, error in
                 if let error {
@@ -219,7 +282,10 @@ final class PrayerTimesViewModel {
                     return
                 }
 
-                continuation.resume(returning: Self.cityName(from: placemark))
+                continuation.resume(returning: (
+                    name: Self.cityName(from: placemark),
+                    timeZoneIdentifier: placemark.timeZone?.identifier
+                ))
             }
         }
     }
@@ -232,12 +298,89 @@ final class PrayerTimesViewModel {
             ?? "Current Location"
     }
 
+    private func updateCitySearchResults(matching query: String) async {
+        citySearchGeneration += 1
+        let generation = citySearchGeneration
+
+        isSearchingCity = true
+        citySearchErrorMessage = nil
+        citySearchResults = []
+        citySearchGeocoder.cancelGeocode()
+
+        do {
+            let placemarks = try await geocodeCitySearch(query)
+            try Task.checkCancellation()
+
+            guard generation == citySearchGeneration else {
+                return
+            }
+
+            citySearchResults = Array(
+                placemarks
+                    .compactMap(Self.citySearchResult(from:))
+                    .uniquedByID()
+                    .prefix(8)
+            )
+            citySearchErrorMessage = citySearchResults.isEmpty ? "No matching cities found." : nil
+        } catch is CancellationError {
+            citySearchGeocoder.cancelGeocode()
+        } catch {
+            guard generation == citySearchGeneration else {
+                return
+            }
+
+            citySearchResults = []
+            citySearchErrorMessage = error.localizedDescription
+        }
+
+        if generation == citySearchGeneration {
+            isSearchingCity = false
+        }
+    }
+
+    private func geocodeCitySearch(_ query: String) async throws -> [CLPlacemark] {
+        try await withCheckedThrowingContinuation { continuation in
+            citySearchGeocoder.geocodeAddressString(query) { placemarks, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                    return
+                }
+
+                continuation.resume(returning: placemarks ?? [])
+            }
+        }
+    }
+
+    private nonisolated static func citySearchResult(from placemark: CLPlacemark) -> PrayerCitySearchResult? {
+        guard let coordinate = placemark.location?.coordinate else {
+            return nil
+        }
+
+        let title = cityName(from: placemark)
+        let subtitle = [
+            placemark.administrativeArea,
+            placemark.country
+        ]
+            .compactMap { $0 }
+            .filter { $0 != title }
+            .joined(separator: ", ")
+
+        return PrayerCitySearchResult(
+            id: "\(title)-\(coordinate.latitude)-\(coordinate.longitude)",
+            title: title,
+            subtitle: subtitle,
+            latitude: coordinate.latitude,
+            longitude: coordinate.longitude,
+            timeZoneIdentifier: placemark.timeZone?.identifier
+        )
+    }
+
     private func rescheduleNotifications(enabledPrayers: Set<Prayer>) async {
         await PrayerNotificationManager.shared.rescheduleNotifications(
             enabledPrayers: enabledPrayers,
             calculationMethod: calculationMethod,
             coordinates: coordinates,
-            timeZone: .current,
+            timeZone: scheduleTimeZone,
             sound: notificationSound
         )
     }
@@ -248,5 +391,23 @@ final class PrayerTimesViewModel {
 
     private func save(_ value: Double, forKey key: String) {
         userDefaults.set(value, forKey: key)
+    }
+
+    private func save(_ value: Bool, forKey key: String) {
+        userDefaults.set(value, forKey: key)
+    }
+
+    private nonisolated static func displayName(for timeZone: TimeZone) -> String {
+        timeZone.localizedName(for: .shortGeneric, locale: .current) ?? timeZone.identifier
+    }
+}
+
+private extension Array where Element == PrayerCitySearchResult {
+    func uniquedByID() -> [PrayerCitySearchResult] {
+        var seenIDs = Set<String>()
+
+        return filter { result in
+            seenIDs.insert(result.id).inserted
+        }
     }
 }

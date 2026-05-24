@@ -12,6 +12,15 @@ struct PrayerCoordinates: Equatable, Sendable {
     let longitude: Double
 }
 
+struct PrayerCitySearchResult: Identifiable, Equatable, Sendable {
+    let id: String
+    let title: String
+    let subtitle: String
+    let latitude: Double
+    let longitude: Double
+    let timeZoneIdentifier: String?
+}
+
 enum Prayer: String, CaseIterable, Identifiable, Codable, Hashable, Sendable {
     case fajr
     case dhuhr

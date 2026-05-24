@@ -53,10 +53,6 @@ final class UserLocationProvider: NSObject, CLLocationManagerDelegate {
             throw UserLocationError.missingLocationUsageDescription
         }
 
-        guard CLLocationManager.locationServicesEnabled() else {
-            throw UserLocationError.locationServicesDisabled
-        }
-
         guard continuation == nil else {
             throw UserLocationError.requestAlreadyInProgress
         }

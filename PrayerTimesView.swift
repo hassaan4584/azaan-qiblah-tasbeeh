@@ -22,6 +22,7 @@ struct PrayerTimesView: View {
                     enabledNotifications: viewModel.enabledNotifications,
                     locationName: viewModel.locationName,
                     isLoadingCurrentCity: viewModel.isLoadingCurrentCity,
+                    timeZoneName: viewModel.scheduleTimeZoneDisplayName,
                     onUseCurrentCity: viewModel.useCurrentCity,
                     onToggleNotification: viewModel.toggleNotification(for:)
                 )
@@ -42,7 +43,14 @@ struct PrayerTimesView: View {
                     notificationSoundRawValue: $viewModel.notificationSoundRawValue,
                     latitude: $viewModel.latitude,
                     longitude: $viewModel.longitude,
-                    locationName: $viewModel.locationName
+                    locationName: $viewModel.locationName,
+                    selectedCityTimeZoneIdentifier: $viewModel.selectedCityTimeZoneIdentifier,
+                    usesSelectedCityTimeZone: $viewModel.usesSelectedCityTimeZone,
+                    citySearchResults: viewModel.citySearchResults,
+                    isSearchingCity: viewModel.isSearchingCity,
+                    citySearchErrorMessage: viewModel.citySearchErrorMessage,
+                    onSearchCities: viewModel.searchCities(matching:),
+                    onClearCitySearch: viewModel.clearCitySearchResults
                 )
             }
             .alert("Notifications Not Enabled", isPresented: $viewModel.isShowingNotificationError) {
@@ -72,6 +80,7 @@ private struct PrayerScheduleContent: View {
     let enabledNotifications: Set<Prayer>
     let locationName: String
     let isLoadingCurrentCity: Bool
+    let timeZoneName: String
     let onUseCurrentCity: () -> Void
     let onToggleNotification: (Prayer) -> Void
 
@@ -97,7 +106,9 @@ private struct PrayerScheduleContent: View {
                     locationName: locationName,
                     isLoadingCurrentCity: isLoadingCurrentCity,
                     calculationMethodName: selectedCalculationMethod.displayName,
+                    timeZoneName: timeZoneName,
                     date: date,
+                    timeZone: schedule.timeZone,
                     onUseCurrentCity: onUseCurrentCity
                 )
                 .listRowInsets(EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
@@ -118,6 +129,7 @@ private struct PrayerScheduleContent: View {
                         window: window,
                         isCurrentPrayer: currentPrayer == window.prayer,
                         currentPrayerEndTime: currentPrayer == window.prayer ? currentWindow?.endTime : nil,
+                        timeZone: schedule.timeZone,
                         notificationsEnabled: enabledNotifications.contains(window.prayer),
                         onToggleNotification: { onToggleNotification(window.prayer) }
                     )
@@ -139,7 +151,9 @@ private struct PrayerSummaryHeader: View {
     let locationName: String
     let isLoadingCurrentCity: Bool
     let calculationMethodName: String
+    let timeZoneName: String
     let date: Date
+    let timeZone: TimeZone
     let onUseCurrentCity: () -> Void
 
     var body: some View {
@@ -148,14 +162,14 @@ private struct PrayerSummaryHeader: View {
                 VStack(alignment: .leading, spacing: 4) {
                     Label(locationName, systemImage: "location.fill")
                         .font(.headline)
-                    Text(calculationMethodName)
+                    Text("\(calculationMethodName) • \(timeZoneName)")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
                 }
 
                 Spacer()
 
-                Text(date, style: .time)
+                Text(PrayerTimeDisplayFormatter.time(date, in: timeZone))
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
@@ -203,7 +217,7 @@ private struct PrayerSummaryHeader: View {
             return "Next prayer schedule starts tomorrow."
         }
 
-        return "Next: \(nextWindow.prayer.title) at \(nextWindow.startTime.formatted(date: .omitted, time: .shortened))"
+        return "Next: \(nextWindow.prayer.title) at \(PrayerTimeDisplayFormatter.time(nextWindow.startTime, in: timeZone))"
     }
 }
 
@@ -212,6 +226,7 @@ private struct PrayerTimeRow: View {
     let window: PrayerTimeWindow
     let isCurrentPrayer: Bool
     let currentPrayerEndTime: Date?
+    let timeZone: TimeZone
     let notificationsEnabled: Bool
     let onToggleNotification: () -> Void
 
@@ -245,7 +260,7 @@ private struct PrayerTimeRow: View {
             Spacer(minLength: 12)
 
             VStack(alignment: .trailing, spacing: 8) {
-                Text(window.startTime.formatted(date: .omitted, time: .shortened))
+                Text(PrayerTimeDisplayFormatter.time(window.startTime, in: timeZone))
                     .font(.headline.monospacedDigit())
 
                 Button(action: onToggleNotification) {
@@ -268,7 +283,16 @@ private struct PrayerTimeRow: View {
             return PrayerTimeRemainingFormatter.endingText(from: date, to: currentPrayerEndTime)
         }
 
-        return "Ends at \(window.endTime.formatted(date: .omitted, time: .shortened))"
+        return "Ends at \(PrayerTimeDisplayFormatter.time(window.endTime, in: timeZone))"
+    }
+}
+
+private enum PrayerTimeDisplayFormatter {
+    static func time(_ date: Date, in timeZone: TimeZone) -> String {
+        var formatStyle = Date.FormatStyle(date: .omitted, time: .shortened)
+        formatStyle.timeZone = timeZone
+
+        return date.formatted(formatStyle)
     }
 }
 
@@ -279,7 +303,7 @@ private enum PrayerTimeRemainingFormatter {
         let minutes = totalMinutes % 60
         let minuteText = minutes < 10 ? "0\(minutes)" : "\(minutes)"
 
-        return "Ending in \(hours)h \(minuteText)min"
+        return "Ending in \(hours)h \(minuteText) min"
     }
 }
 
@@ -290,26 +314,51 @@ private struct PrayerSettingsView: View {
     @Binding var latitude: Double
     @Binding var longitude: Double
     @Binding var locationName: String
+    @Binding var selectedCityTimeZoneIdentifier: String
+    @Binding var usesSelectedCityTimeZone: Bool
+    let citySearchResults: [PrayerCitySearchResult]
+    let isSearchingCity: Bool
+    let citySearchErrorMessage: String?
+    let onSearchCities: (String) -> Void
+    let onClearCitySearch: () -> Void
 
+    @State private var citySearchText: String
     @State private var draftLocationName: String
     @State private var draftLatitude: Double
     @State private var draftLongitude: Double
+    @State private var draftTimeZoneIdentifier: String
 
     init(
         calculationMethodRawValue: Binding<String>,
         notificationSoundRawValue: Binding<String>,
         latitude: Binding<Double>,
         longitude: Binding<Double>,
-        locationName: Binding<String>
+        locationName: Binding<String>,
+        selectedCityTimeZoneIdentifier: Binding<String>,
+        usesSelectedCityTimeZone: Binding<Bool>,
+        citySearchResults: [PrayerCitySearchResult],
+        isSearchingCity: Bool,
+        citySearchErrorMessage: String?,
+        onSearchCities: @escaping (String) -> Void,
+        onClearCitySearch: @escaping () -> Void
     ) {
         self._calculationMethodRawValue = calculationMethodRawValue
         self._notificationSoundRawValue = notificationSoundRawValue
         self._latitude = latitude
         self._longitude = longitude
         self._locationName = locationName
+        self._selectedCityTimeZoneIdentifier = selectedCityTimeZoneIdentifier
+        self._usesSelectedCityTimeZone = usesSelectedCityTimeZone
+        self.citySearchResults = citySearchResults
+        self.isSearchingCity = isSearchingCity
+        self.citySearchErrorMessage = citySearchErrorMessage
+        self.onSearchCities = onSearchCities
+        self.onClearCitySearch = onClearCitySearch
+        self._citySearchText = State(initialValue: "")
         self._draftLocationName = State(initialValue: locationName.wrappedValue)
         self._draftLatitude = State(initialValue: latitude.wrappedValue)
         self._draftLongitude = State(initialValue: longitude.wrappedValue)
+        self._draftTimeZoneIdentifier = State(initialValue: selectedCityTimeZoneIdentifier.wrappedValue)
     }
 
     var body: some View {
@@ -320,6 +369,14 @@ private struct PrayerSettingsView: View {
                         ForEach(PrayerCalculationMethod.allCases) { method in
                             Text(method.displayName).tag(method.rawValue)
                         }
+                    }
+
+                    Toggle("Use City Time Zone", isOn: $usesSelectedCityTimeZone)
+                        .disabled(draftSelectedCityTimeZone == nil)
+
+                    LabeledContent("Time Zone") {
+                        Text(draftTimeZoneName)
+                            .foregroundStyle(.secondary)
                     }
                 }
 
@@ -332,6 +389,54 @@ private struct PrayerSettingsView: View {
                 }
 
                 Section {
+                    TextField("Search City", text: $citySearchText)
+                        .textInputAutocapitalization(.words)
+                        .autocorrectionDisabled()
+                        .submitLabel(.search)
+                        .onSubmit(searchCity)
+
+                    Button(action: searchCity) {
+                        if isSearchingCity {
+                            HStack(spacing: 8) {
+                                ProgressView()
+                                    .controlSize(.small)
+                                Text("Searching")
+                            }
+                        } else {
+                            Label("Find City", systemImage: "magnifyingglass")
+                        }
+                    }
+                    .disabled(isCitySearchDisabled)
+
+                    if let citySearchErrorMessage {
+                        Text(citySearchErrorMessage)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+
+                    ForEach(citySearchResults) { result in
+                        Button {
+                            applyCitySearchResult(result)
+                        } label: {
+                            HStack(spacing: 12) {
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(result.title)
+                                        .font(.body)
+                                    if !result.subtitle.isEmpty {
+                                        Text(result.subtitle)
+                                            .font(.footnote)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+
+                                Spacer()
+
+                                Image(systemName: "location")
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+
                     TextField("Name", text: $draftLocationName)
                     LabeledContent("Latitude") {
                         TextField("Latitude", value: $draftLatitude, format: .number.precision(.fractionLength(4)))
@@ -348,17 +453,19 @@ private struct PrayerSettingsView: View {
                         draftLocationName = "Makkah"
                         draftLatitude = 21.4225
                         draftLongitude = 39.8262
+                        draftTimeZoneIdentifier = "Asia/Riyadh"
                     }
                 } header: {
                     Text("Location")
                 } footer: {
-                    Text("Current-location lookup needs the app's location usage description to be added in Xcode before it can safely request permission.")
+                    Text("City search updates the draft coordinates. Current-location lookup still needs the app's location usage description before it can request permission.")
                 }
             }
             .navigationTitle("Prayer Settings")
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button("Cancel") {
+                        onClearCitySearch()
                         dismiss()
                     }
                 }
@@ -366,6 +473,7 @@ private struct PrayerSettingsView: View {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done") {
                         saveLocation()
+                        onClearCitySearch()
                         dismiss()
                     }
                 }
@@ -373,10 +481,47 @@ private struct PrayerSettingsView: View {
         }
     }
 
+    private var isCitySearchDisabled: Bool {
+        citySearchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isSearchingCity
+    }
+
+    private func searchCity() {
+        guard !isCitySearchDisabled else {
+            return
+        }
+
+        onSearchCities(citySearchText)
+    }
+
+    private func applyCitySearchResult(_ result: PrayerCitySearchResult) {
+        citySearchText = result.title
+        draftLocationName = result.title
+        draftLatitude = result.latitude
+        draftLongitude = result.longitude
+        draftTimeZoneIdentifier = result.timeZoneIdentifier ?? ""
+        onClearCitySearch()
+    }
+
     private func saveLocation() {
         locationName = draftLocationName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? "Custom Location" : draftLocationName
         latitude = min(max(draftLatitude, -90.0), 90.0)
         longitude = min(max(draftLongitude, -180.0), 180.0)
+        selectedCityTimeZoneIdentifier = draftTimeZoneIdentifier
+        if draftSelectedCityTimeZone == nil {
+            usesSelectedCityTimeZone = false
+        }
+    }
+
+    private var draftSelectedCityTimeZone: TimeZone? {
+        TimeZone(identifier: draftTimeZoneIdentifier)
+    }
+
+    private var draftTimeZoneName: String {
+        guard let draftSelectedCityTimeZone else {
+            return "Select a city"
+        }
+
+        return draftSelectedCityTimeZone.localizedName(for: .shortGeneric, locale: .current) ?? draftSelectedCityTimeZone.identifier
     }
 }
 
