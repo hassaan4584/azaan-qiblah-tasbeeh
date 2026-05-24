@@ -9,6 +9,8 @@ import CoreLocation
 import Foundation
 
 enum UserLocationError: LocalizedError {
+    case missingLocationUsageDescription
+    case locationServicesDisabled
     case denied
     case restricted
     case unableToFindLocation
@@ -16,6 +18,10 @@ enum UserLocationError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
+        case .missingLocationUsageDescription:
+            "Missing NSLocationWhenInUseUsageDescription in the host app."
+        case .locationServicesDisabled:
+            "Location services are disabled on this device."
         case .denied:
             "Location access is turned off for this app."
         case .restricted:
@@ -38,7 +44,19 @@ final class UserLocationProvider: NSObject, CLLocationManagerDelegate {
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters
     }
 
+    var authorizationStatus: CLAuthorizationStatus {
+        manager.authorizationStatus
+    }
+
     func requestCurrentLocation() async throws -> CLLocation {
+        guard Bundle.main.object(forInfoDictionaryKey: "NSLocationWhenInUseUsageDescription") != nil else {
+            throw UserLocationError.missingLocationUsageDescription
+        }
+
+        guard CLLocationManager.locationServicesEnabled() else {
+            throw UserLocationError.locationServicesDisabled
+        }
+
         guard continuation == nil else {
             throw UserLocationError.requestAlreadyInProgress
         }

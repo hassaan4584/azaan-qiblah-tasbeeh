@@ -155,16 +155,20 @@ struct DailyPrayerSchedule: Equatable, Sendable {
         windows.first { $0.prayer == prayer }
     }
 
-    func currentPrayer(at date: Date) -> Prayer? {
+    func currentWindow(at date: Date) -> PrayerTimeWindow? {
         if let currentWindow = windows.first(where: { $0.contains(date) }) {
-            return currentWindow.prayer
+            return currentWindow
         }
 
         if let fajr = window(for: .fajr), date < fajr.startTime {
-            return .isha
+            return PrayerTimeWindow(prayer: .isha, startTime: self.date, endTime: fajr.startTime)
         }
 
         return nil
+    }
+
+    func currentPrayer(at date: Date) -> Prayer? {
+        currentWindow(at: date)?.prayer
     }
 
     func nextWindow(after date: Date) -> PrayerTimeWindow? {

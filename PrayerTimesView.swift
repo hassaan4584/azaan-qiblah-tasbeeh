@@ -21,6 +21,8 @@ struct PrayerTimesView: View {
                     calculationMethod: $viewModel.calculationMethodRawValue,
                     enabledNotifications: viewModel.enabledNotifications,
                     locationName: viewModel.locationName,
+                    isLoadingCurrentCity: viewModel.isLoadingCurrentCity,
+                    onUseCurrentCity: viewModel.useCurrentCity,
                     onToggleNotification: viewModel.toggleNotification(for:)
                 )
             }
@@ -48,6 +50,14 @@ struct PrayerTimesView: View {
             } message: {
                 Text(viewModel.notificationErrorMessage ?? "Notification permission was not granted.")
             }
+            .alert("Location Unavailable", isPresented: $viewModel.isShowingLocationError) {
+                Button("OK", role: .cancel, action: viewModel.clearLocationError)
+            } message: {
+                Text(viewModel.locationErrorMessage ?? "Unable to find your current city.")
+            }
+            .task {
+                viewModel.refreshCurrentCityIfAuthorized()
+            }
             .task(id: viewModel.rescheduleKey) {
                 await viewModel.rescheduleNotifications()
             }
@@ -61,10 +71,16 @@ private struct PrayerScheduleContent: View {
     @Binding var calculationMethod: String
     let enabledNotifications: Set<Prayer>
     let locationName: String
+    let isLoadingCurrentCity: Bool
+    let onUseCurrentCity: () -> Void
     let onToggleNotification: (Prayer) -> Void
 
     private var currentPrayer: Prayer? {
-        schedule.currentPrayer(at: date)
+        currentWindow?.prayer
+    }
+
+    private var currentWindow: PrayerTimeWindow? {
+        schedule.currentWindow(at: date)
     }
 
     private var nextWindow: PrayerTimeWindow? {
@@ -76,10 +92,13 @@ private struct PrayerScheduleContent: View {
             Section {
                 PrayerSummaryHeader(
                     currentPrayer: currentPrayer,
+                    currentWindow: currentWindow,
                     nextWindow: nextWindow,
                     locationName: locationName,
+                    isLoadingCurrentCity: isLoadingCurrentCity,
                     calculationMethodName: selectedCalculationMethod.displayName,
-                    date: date
+                    date: date,
+                    onUseCurrentCity: onUseCurrentCity
                 )
                 .listRowInsets(EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16))
             }
@@ -95,8 +114,10 @@ private struct PrayerScheduleContent: View {
             Section("Today") {
                 ForEach(schedule.windows) { window in
                     PrayerTimeRow(
+                        date: date,
                         window: window,
                         isCurrentPrayer: currentPrayer == window.prayer,
+                        currentPrayerEndTime: currentPrayer == window.prayer ? currentWindow?.endTime : nil,
                         notificationsEnabled: enabledNotifications.contains(window.prayer),
                         onToggleNotification: { onToggleNotification(window.prayer) }
                     )
@@ -113,16 +134,19 @@ private struct PrayerScheduleContent: View {
 
 private struct PrayerSummaryHeader: View {
     let currentPrayer: Prayer?
+    let currentWindow: PrayerTimeWindow?
     let nextWindow: PrayerTimeWindow?
     let locationName: String
+    let isLoadingCurrentCity: Bool
     let calculationMethodName: String
     let date: Date
+    let onUseCurrentCity: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(alignment: .firstTextBaseline) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(locationName)
+                    Label(locationName, systemImage: "location.fill")
                         .font(.headline)
                     Text(calculationMethodName)
                         .font(.subheadline)
@@ -143,6 +167,22 @@ private struct PrayerSummaryHeader: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
+
+            Button(action: onUseCurrentCity) {
+                if isLoadingCurrentCity {
+                    HStack(spacing: 8) {
+                        ProgressView()
+                            .controlSize(.small)
+                        Text("Finding Current City")
+                    }
+                } else {
+                    Label("Use Current City", systemImage: "location")
+                }
+            }
+            .font(.subheadline.weight(.semibold))
+            .buttonStyle(.bordered)
+            .disabled(isLoadingCurrentCity)
+            .accessibilityHint("Updates prayer times using your current city.")
         }
     }
 
@@ -155,6 +195,10 @@ private struct PrayerSummaryHeader: View {
     }
 
     private var nextPrayerText: String {
+        if let currentWindow {
+            return PrayerTimeRemainingFormatter.endingText(from: date, to: currentWindow.endTime)
+        }
+
         guard let nextWindow else {
             return "Next prayer schedule starts tomorrow."
         }
@@ -164,8 +208,10 @@ private struct PrayerSummaryHeader: View {
 }
 
 private struct PrayerTimeRow: View {
+    let date: Date
     let window: PrayerTimeWindow
     let isCurrentPrayer: Bool
+    let currentPrayerEndTime: Date?
     let notificationsEnabled: Bool
     let onToggleNotification: () -> Void
 
@@ -191,7 +237,7 @@ private struct PrayerTimeRow: View {
                     }
                 }
 
-                Text("Ends at \(window.endTime.formatted(date: .omitted, time: .shortened))")
+                Text(timingText)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
             }
@@ -215,6 +261,25 @@ private struct PrayerTimeRow: View {
             }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var timingText: String {
+        if let currentPrayerEndTime {
+            return PrayerTimeRemainingFormatter.endingText(from: date, to: currentPrayerEndTime)
+        }
+
+        return "Ends at \(window.endTime.formatted(date: .omitted, time: .shortened))"
+    }
+}
+
+private enum PrayerTimeRemainingFormatter {
+    static func endingText(from date: Date, to endTime: Date) -> String {
+        let totalMinutes = max(0, Int(ceil(endTime.timeIntervalSince(date) / 60.0)))
+        let hours = totalMinutes / 60
+        let minutes = totalMinutes % 60
+        let minuteText = minutes < 10 ? "0\(minutes)" : "\(minutes)"
+
+        return "Ending in \(hours)h \(minuteText)min"
     }
 }
 

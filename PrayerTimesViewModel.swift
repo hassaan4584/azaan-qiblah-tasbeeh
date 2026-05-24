@@ -5,6 +5,7 @@
 //  Created by Hassaan Fayyaz Ahmed on 20.05.26.
 //
 
+import CoreLocation
 import Foundation
 import Observation
 
@@ -32,6 +33,9 @@ final class PrayerTimesViewModel {
     var showingSettings = false
     var isShowingNotificationError = false
     var notificationErrorMessage: String?
+    var isShowingLocationError = false
+    var locationErrorMessage: String?
+    private(set) var isLoadingCurrentCity = false
 
     private static let calculationMethodKey = "prayer.calculationMethod"
     private static let notificationSoundKey = "prayer.notificationSound"
@@ -41,9 +45,15 @@ final class PrayerTimesViewModel {
     private static let locationNameKey = "prayer.locationName"
 
     private let userDefaults: UserDefaults
+    private let locationProvider: UserLocationProvider
+    private let geocoder = CLGeocoder()
 
-    init(userDefaults: UserDefaults = .standard) {
+    init(
+        userDefaults: UserDefaults = .standard,
+        locationProvider: UserLocationProvider? = nil
+    ) {
         self.userDefaults = userDefaults
+        self.locationProvider = locationProvider ?? UserLocationProvider()
         self.calculationMethodRawValue = userDefaults.string(forKey: Self.calculationMethodKey) ?? PrayerCalculationMethod.defaultMethod.rawValue
         self.notificationSoundRawValue = userDefaults.string(forKey: Self.notificationSoundKey) ?? PrayerNotificationSound.systemDefault.rawValue
         self.enabledNotificationsRawValue = userDefaults.string(forKey: Self.enabledNotificationsKey) ?? ""
@@ -111,6 +121,32 @@ final class PrayerTimesViewModel {
         notificationErrorMessage = nil
     }
 
+    func clearLocationError() {
+        isShowingLocationError = false
+        locationErrorMessage = nil
+    }
+
+    func refreshCurrentCityIfAuthorized() {
+        switch locationProvider.authorizationStatus {
+        case .authorizedAlways, .authorizedWhenInUse:
+            useCurrentCity()
+        case .notDetermined, .denied, .restricted:
+            break
+        @unknown default:
+            break
+        }
+    }
+
+    func useCurrentCity() {
+        guard !isLoadingCurrentCity else {
+            return
+        }
+
+        Task {
+            await updateCurrentCity()
+        }
+    }
+
     func toggleNotification(for prayer: Prayer) {
         Task {
             var updatedPrayers = enabledNotifications
@@ -144,6 +180,56 @@ final class PrayerTimesViewModel {
         self.locationName = trimmedName.isEmpty ? "Custom Location" : trimmedName
         self.latitude = min(max(latitude, -90.0), 90.0)
         self.longitude = min(max(longitude, -180.0), 180.0)
+    }
+
+    private func updateCurrentCity() async {
+        isLoadingCurrentCity = true
+        clearLocationError()
+
+        do {
+            let location = try await locationProvider.requestCurrentLocation()
+            try Task.checkCancellation()
+            let cityName = try await reverseGeocodeCityName(for: location)
+            try Task.checkCancellation()
+            saveLocation(
+                name: cityName,
+                latitude: location.coordinate.latitude,
+                longitude: location.coordinate.longitude
+            )
+        } catch is CancellationError {
+            geocoder.cancelGeocode()
+        } catch {
+            locationErrorMessage = error.localizedDescription
+            isShowingLocationError = true
+        }
+
+        isLoadingCurrentCity = false
+    }
+
+    private func reverseGeocodeCityName(for location: CLLocation) async throws -> String {
+        try await withCheckedThrowingContinuation { continuation in
+            geocoder.reverseGeocodeLocation(location) { placemarks, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                    return
+                }
+
+                guard let placemark = placemarks?.first else {
+                    continuation.resume(throwing: UserLocationError.unableToFindLocation)
+                    return
+                }
+
+                continuation.resume(returning: Self.cityName(from: placemark))
+            }
+        }
+    }
+
+    private nonisolated static func cityName(from placemark: CLPlacemark) -> String {
+        placemark.locality
+            ?? placemark.subAdministrativeArea
+            ?? placemark.administrativeArea
+            ?? placemark.country
+            ?? "Current Location"
     }
 
     private func rescheduleNotifications(enabledPrayers: Set<Prayer>) async {
