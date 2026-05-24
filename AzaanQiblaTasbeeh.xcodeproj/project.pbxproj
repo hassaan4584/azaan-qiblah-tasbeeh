@@ -1,0 +1,674 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		769045002FBE1DBA00B486B9 /* PrayerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769044FF2FBE1DBA00B486B9 /* PrayerModels.swift */; };
+		769045022FBE1DE300B486B9 /* PrayerTimeCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045012FBE1DE300B486B9 /* PrayerTimeCalculator.swift */; };
+		769045042FBE1DFB00B486B9 /* PrayerNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045032FBE1DFB00B486B9 /* PrayerNotificationManager.swift */; };
+		769045062FBE1E0900B486B9 /* UserLocationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045052FBE1E0900B486B9 /* UserLocationProvider.swift */; };
+		769045082FBE1E5600B486B9 /* PrayerTimesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045072FBE1E5600B486B9 /* PrayerTimesView.swift */; };
+		769046FD2FBE288800B486B9 /* QiblaDirectionTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769046FC2FBE288800B486B9 /* QiblaDirectionTabView.swift */; };
+		769047002FBE2BC200B486B9 /* QiblaFinder in Frameworks */ = {isa = PBXBuildFile; productRef = 769046FF2FBE2BC200B486B9 /* QiblaFinder */; };
+		7690470F2FBE2E4100B486B9 /* TasbeehTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7690470E2FBE2E4100B486B9 /* TasbeehTabView.swift */; };
+		769047122FBE2EE600B486B9 /* TasbeehCounter in Frameworks */ = {isa = PBXBuildFile; productRef = 769047112FBE2EE600B486B9 /* TasbeehCounter */; };
+		769047152FBE50F800B486B9 /* EventLogger in Frameworks */ = {isa = PBXBuildFile; productRef = 769047142FBE50F800B486B9 /* EventLogger */; };
+		769047172FBE648D00B486B9 /* PrayerTimesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769047162FBE648D00B486B9 /* PrayerTimesViewModel.swift */; };
+		769047192FBE64B700B486B9 /* ContentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769047182FBE64B700B486B9 /* ContentViewModel.swift */; };
+		7690471B2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7690471A2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift */; };
+		7690471D2FBE64C600B486B9 /* TasbeehTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7690471C2FBE64C600B486B9 /* TasbeehTabViewModel.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		769044E32FBE1B7200B486B9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 769044CB2FBE1B7100B486B9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 769044D22FBE1B7100B486B9;
+			remoteInfo = AzaanQiblaTasbeeh;
+		};
+		769044ED2FBE1B7200B486B9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 769044CB2FBE1B7100B486B9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 769044D22FBE1B7100B486B9;
+			remoteInfo = AzaanQiblaTasbeeh;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		769044D32FBE1B7100B486B9 /* AzaanQiblaTasbeeh.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AzaanQiblaTasbeeh.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		769044E22FBE1B7200B486B9 /* AzaanQiblaTasbeehTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AzaanQiblaTasbeehTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		769044EC2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AzaanQiblaTasbeehUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		769044FF2FBE1DBA00B486B9 /* PrayerModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerModels.swift; sourceTree = "<group>"; };
+		769045012FBE1DE300B486B9 /* PrayerTimeCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimeCalculator.swift; sourceTree = "<group>"; };
+		769045032FBE1DFB00B486B9 /* PrayerNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerNotificationManager.swift; sourceTree = "<group>"; };
+		769045052FBE1E0900B486B9 /* UserLocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserLocationProvider.swift; sourceTree = "<group>"; };
+		769045072FBE1E5600B486B9 /* PrayerTimesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesView.swift; sourceTree = "<group>"; };
+		769046FC2FBE288800B486B9 /* QiblaDirectionTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiblaDirectionTabView.swift; sourceTree = "<group>"; };
+		7690470E2FBE2E4100B486B9 /* TasbeehTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasbeehTabView.swift; sourceTree = "<group>"; };
+		769047162FBE648D00B486B9 /* PrayerTimesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesViewModel.swift; sourceTree = "<group>"; };
+		769047182FBE64B700B486B9 /* ContentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewModel.swift; sourceTree = "<group>"; };
+		7690471A2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiblaDirectionTabViewModel.swift; sourceTree = "<group>"; };
+		7690471C2FBE64C600B486B9 /* TasbeehTabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasbeehTabViewModel.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		769044D52FBE1B7100B486B9 /* AzaanQiblaTasbeeh */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AzaanQiblaTasbeeh;
+			sourceTree = "<group>";
+		};
+		769044E52FBE1B7200B486B9 /* AzaanQiblaTasbeehTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AzaanQiblaTasbeehTests;
+			sourceTree = "<group>";
+		};
+		769044EF2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = AzaanQiblaTasbeehUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		769044D02FBE1B7100B486B9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				769047122FBE2EE600B486B9 /* TasbeehCounter in Frameworks */,
+				769047152FBE50F800B486B9 /* EventLogger in Frameworks */,
+				769047002FBE2BC200B486B9 /* QiblaFinder in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		769044DF2FBE1B7200B486B9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		769044E92FBE1B7200B486B9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		769044CA2FBE1B7100B486B9 = {
+			isa = PBXGroup;
+			children = (
+				769044D52FBE1B7100B486B9 /* AzaanQiblaTasbeeh */,
+				769044E52FBE1B7200B486B9 /* AzaanQiblaTasbeehTests */,
+				769044EF2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests */,
+				769044D42FBE1B7100B486B9 /* Products */,
+				769044FF2FBE1DBA00B486B9 /* PrayerModels.swift */,
+				769045012FBE1DE300B486B9 /* PrayerTimeCalculator.swift */,
+				769045032FBE1DFB00B486B9 /* PrayerNotificationManager.swift */,
+				769045052FBE1E0900B486B9 /* UserLocationProvider.swift */,
+				769045072FBE1E5600B486B9 /* PrayerTimesView.swift */,
+				769046FC2FBE288800B486B9 /* QiblaDirectionTabView.swift */,
+				7690470E2FBE2E4100B486B9 /* TasbeehTabView.swift */,
+				769047162FBE648D00B486B9 /* PrayerTimesViewModel.swift */,
+				769047182FBE64B700B486B9 /* ContentViewModel.swift */,
+				7690471A2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift */,
+				7690471C2FBE64C600B486B9 /* TasbeehTabViewModel.swift */,
+			);
+			sourceTree = "<group>";
+		};
+		769044D42FBE1B7100B486B9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				769044D32FBE1B7100B486B9 /* AzaanQiblaTasbeeh.app */,
+				769044E22FBE1B7200B486B9 /* AzaanQiblaTasbeehTests.xctest */,
+				769044EC2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		769044D22FBE1B7100B486B9 /* AzaanQiblaTasbeeh */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 769044F62FBE1B7200B486B9 /* Build configuration list for PBXNativeTarget "AzaanQiblaTasbeeh" */;
+			buildPhases = (
+				769044CF2FBE1B7100B486B9 /* Sources */,
+				769044D02FBE1B7100B486B9 /* Frameworks */,
+				769044D12FBE1B7100B486B9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				769044D52FBE1B7100B486B9 /* AzaanQiblaTasbeeh */,
+			);
+			name = AzaanQiblaTasbeeh;
+			packageProductDependencies = (
+				769046FF2FBE2BC200B486B9 /* QiblaFinder */,
+				769047112FBE2EE600B486B9 /* TasbeehCounter */,
+				769047142FBE50F800B486B9 /* EventLogger */,
+			);
+			productName = AzaanQiblaTasbeeh;
+			productReference = 769044D32FBE1B7100B486B9 /* AzaanQiblaTasbeeh.app */;
+			productType = "com.apple.product-type.application";
+		};
+		769044E12FBE1B7200B486B9 /* AzaanQiblaTasbeehTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 769044F92FBE1B7200B486B9 /* Build configuration list for PBXNativeTarget "AzaanQiblaTasbeehTests" */;
+			buildPhases = (
+				769044DE2FBE1B7200B486B9 /* Sources */,
+				769044DF2FBE1B7200B486B9 /* Frameworks */,
+				769044E02FBE1B7200B486B9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				769044E42FBE1B7200B486B9 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				769044E52FBE1B7200B486B9 /* AzaanQiblaTasbeehTests */,
+			);
+			name = AzaanQiblaTasbeehTests;
+			packageProductDependencies = (
+			);
+			productName = AzaanQiblaTasbeehTests;
+			productReference = 769044E22FBE1B7200B486B9 /* AzaanQiblaTasbeehTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		769044EB2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 769044FC2FBE1B7200B486B9 /* Build configuration list for PBXNativeTarget "AzaanQiblaTasbeehUITests" */;
+			buildPhases = (
+				769044E82FBE1B7200B486B9 /* Sources */,
+				769044E92FBE1B7200B486B9 /* Frameworks */,
+				769044EA2FBE1B7200B486B9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				769044EE2FBE1B7200B486B9 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				769044EF2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests */,
+			);
+			name = AzaanQiblaTasbeehUITests;
+			packageProductDependencies = (
+			);
+			productName = AzaanQiblaTasbeehUITests;
+			productReference = 769044EC2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		769044CB2FBE1B7100B486B9 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2650;
+				LastUpgradeCheck = 2650;
+				TargetAttributes = {
+					769044D22FBE1B7100B486B9 = {
+						CreatedOnToolsVersion = 26.5;
+					};
+					769044E12FBE1B7200B486B9 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = 769044D22FBE1B7100B486B9;
+					};
+					769044EB2FBE1B7200B486B9 = {
+						CreatedOnToolsVersion = 26.5;
+						TestTargetID = 769044D22FBE1B7100B486B9;
+					};
+				};
+			};
+			buildConfigurationList = 769044CE2FBE1B7100B486B9 /* Build configuration list for PBXProject "AzaanQiblaTasbeeh" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 769044CA2FBE1B7100B486B9;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				769046FE2FBE2BC200B486B9 /* XCLocalSwiftPackageReference "QiblaFinder" */,
+				769047102FBE2EE600B486B9 /* XCLocalSwiftPackageReference "TasbeehCounter" */,
+				769047132FBE50F800B486B9 /* XCLocalSwiftPackageReference "EventLogger" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 769044D42FBE1B7100B486B9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				769044D22FBE1B7100B486B9 /* AzaanQiblaTasbeeh */,
+				769044E12FBE1B7200B486B9 /* AzaanQiblaTasbeehTests */,
+				769044EB2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		769044D12FBE1B7100B486B9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		769044E02FBE1B7200B486B9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		769044EA2FBE1B7200B486B9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		769044CF2FBE1B7100B486B9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				769045082FBE1E5600B486B9 /* PrayerTimesView.swift in Sources */,
+				7690470F2FBE2E4100B486B9 /* TasbeehTabView.swift in Sources */,
+				769045062FBE1E0900B486B9 /* UserLocationProvider.swift in Sources */,
+				769045002FBE1DBA00B486B9 /* PrayerModels.swift in Sources */,
+				769045042FBE1DFB00B486B9 /* PrayerNotificationManager.swift in Sources */,
+				7690471B2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift in Sources */,
+				769047192FBE64B700B486B9 /* ContentViewModel.swift in Sources */,
+				769045022FBE1DE300B486B9 /* PrayerTimeCalculator.swift in Sources */,
+				769046FD2FBE288800B486B9 /* QiblaDirectionTabView.swift in Sources */,
+				769047172FBE648D00B486B9 /* PrayerTimesViewModel.swift in Sources */,
+				7690471D2FBE64C600B486B9 /* TasbeehTabViewModel.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		769044DE2FBE1B7200B486B9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		769044E82FBE1B7200B486B9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		769044E42FBE1B7200B486B9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 769044D22FBE1B7100B486B9 /* AzaanQiblaTasbeeh */;
+			targetProxy = 769044E32FBE1B7200B486B9 /* PBXContainerItemProxy */;
+		};
+		769044EE2FBE1B7200B486B9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 769044D22FBE1B7100B486B9 /* AzaanQiblaTasbeeh */;
+			targetProxy = 769044ED2FBE1B7200B486B9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		769044F42FBE1B7200B486B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = A9Q57L84LX;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		769044F52FBE1B7200B486B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = A9Q57L84LX;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		769044F72FBE1B7200B486B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9Q57L84LX;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haiga.AzaanQiblaTasbeeh;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		769044F82FBE1B7200B486B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9Q57L84LX;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haiga.AzaanQiblaTasbeeh;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		769044FA2FBE1B7200B486B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9Q57L84LX;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haiga.AzaanQiblaTasbeehTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AzaanQiblaTasbeeh.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AzaanQiblaTasbeeh";
+			};
+			name = Debug;
+		};
+		769044FB2FBE1B7200B486B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9Q57L84LX;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.5;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haiga.AzaanQiblaTasbeehTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/AzaanQiblaTasbeeh.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/AzaanQiblaTasbeeh";
+			};
+			name = Release;
+		};
+		769044FD2FBE1B7200B486B9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9Q57L84LX;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haiga.AzaanQiblaTasbeehUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = AzaanQiblaTasbeeh;
+			};
+			name = Debug;
+		};
+		769044FE2FBE1B7200B486B9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9Q57L84LX;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haiga.AzaanQiblaTasbeehUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = AzaanQiblaTasbeeh;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		769044CE2FBE1B7100B486B9 /* Build configuration list for PBXProject "AzaanQiblaTasbeeh" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				769044F42FBE1B7200B486B9 /* Debug */,
+				769044F52FBE1B7200B486B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		769044F62FBE1B7200B486B9 /* Build configuration list for PBXNativeTarget "AzaanQiblaTasbeeh" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				769044F72FBE1B7200B486B9 /* Debug */,
+				769044F82FBE1B7200B486B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		769044F92FBE1B7200B486B9 /* Build configuration list for PBXNativeTarget "AzaanQiblaTasbeehTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				769044FA2FBE1B7200B486B9 /* Debug */,
+				769044FB2FBE1B7200B486B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		769044FC2FBE1B7200B486B9 /* Build configuration list for PBXNativeTarget "AzaanQiblaTasbeehUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				769044FD2FBE1B7200B486B9 /* Debug */,
+				769044FE2FBE1B7200B486B9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		769046FE2FBE2BC200B486B9 /* XCLocalSwiftPackageReference "QiblaFinder" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = QiblaFinder;
+		};
+		769047102FBE2EE600B486B9 /* XCLocalSwiftPackageReference "TasbeehCounter" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = TasbeehCounter;
+		};
+		769047132FBE50F800B486B9 /* XCLocalSwiftPackageReference "EventLogger" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = EventLogger;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		769046FF2FBE2BC200B486B9 /* QiblaFinder */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QiblaFinder;
+		};
+		769047112FBE2EE600B486B9 /* TasbeehCounter */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TasbeehCounter;
+		};
+		769047142FBE50F800B486B9 /* EventLogger */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EventLogger;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 769044CB2FBE1B7100B486B9 /* Project object */;
+}
