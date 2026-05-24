@@ -6,6 +6,23 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		769045002FBE1DBA00B486B9 /* PrayerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769044FF2FBE1DBA00B486B9 /* PrayerModels.swift */; };
+		769045022FBE1DE300B486B9 /* PrayerTimeCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045012FBE1DE300B486B9 /* PrayerTimeCalculator.swift */; };
+		769045042FBE1DFB00B486B9 /* PrayerNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045032FBE1DFB00B486B9 /* PrayerNotificationManager.swift */; };
+		769045062FBE1E0900B486B9 /* UserLocationProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045052FBE1E0900B486B9 /* UserLocationProvider.swift */; };
+		769045082FBE1E5600B486B9 /* PrayerTimesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045072FBE1E5600B486B9 /* PrayerTimesView.swift */; };
+		769046FD2FBE288800B486B9 /* QiblaDirectionTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769046FC2FBE288800B486B9 /* QiblaDirectionTabView.swift */; };
+		769047002FBE2BC200B486B9 /* QiblaFinder in Frameworks */ = {isa = PBXBuildFile; productRef = 769046FF2FBE2BC200B486B9 /* QiblaFinder */; };
+		7690470F2FBE2E4100B486B9 /* TasbeehTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7690470E2FBE2E4100B486B9 /* TasbeehTabView.swift */; };
+		769047122FBE2EE600B486B9 /* TasbeehCounter in Frameworks */ = {isa = PBXBuildFile; productRef = 769047112FBE2EE600B486B9 /* TasbeehCounter */; };
+		769047152FBE50F800B486B9 /* EventLogger in Frameworks */ = {isa = PBXBuildFile; productRef = 769047142FBE50F800B486B9 /* EventLogger */; };
+		769047172FBE648D00B486B9 /* PrayerTimesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769047162FBE648D00B486B9 /* PrayerTimesViewModel.swift */; };
+		769047192FBE64B700B486B9 /* ContentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769047182FBE64B700B486B9 /* ContentViewModel.swift */; };
+		7690471B2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7690471A2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift */; };
+		7690471D2FBE64C600B486B9 /* TasbeehTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7690471C2FBE64C600B486B9 /* TasbeehTabViewModel.swift */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		769044E32FBE1B7200B486B9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +44,17 @@
 		769044D32FBE1B7100B486B9 /* AzaanQiblaTasbeeh.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AzaanQiblaTasbeeh.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		769044E22FBE1B7200B486B9 /* AzaanQiblaTasbeehTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AzaanQiblaTasbeehTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		769044EC2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AzaanQiblaTasbeehUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		769044FF2FBE1DBA00B486B9 /* PrayerModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerModels.swift; sourceTree = "<group>"; };
+		769045012FBE1DE300B486B9 /* PrayerTimeCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimeCalculator.swift; sourceTree = "<group>"; };
+		769045032FBE1DFB00B486B9 /* PrayerNotificationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerNotificationManager.swift; sourceTree = "<group>"; };
+		769045052FBE1E0900B486B9 /* UserLocationProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserLocationProvider.swift; sourceTree = "<group>"; };
+		769045072FBE1E5600B486B9 /* PrayerTimesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesView.swift; sourceTree = "<group>"; };
+		769046FC2FBE288800B486B9 /* QiblaDirectionTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiblaDirectionTabView.swift; sourceTree = "<group>"; };
+		7690470E2FBE2E4100B486B9 /* TasbeehTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasbeehTabView.swift; sourceTree = "<group>"; };
+		769047162FBE648D00B486B9 /* PrayerTimesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerTimesViewModel.swift; sourceTree = "<group>"; };
+		769047182FBE64B700B486B9 /* ContentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewModel.swift; sourceTree = "<group>"; };
+		7690471A2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiblaDirectionTabViewModel.swift; sourceTree = "<group>"; };
+		7690471C2FBE64C600B486B9 /* TasbeehTabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasbeehTabViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -52,6 +80,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				769047122FBE2EE600B486B9 /* TasbeehCounter in Frameworks */,
+				769047152FBE50F800B486B9 /* EventLogger in Frameworks */,
+				769047002FBE2BC200B486B9 /* QiblaFinder in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -79,6 +110,17 @@
 				769044E52FBE1B7200B486B9 /* AzaanQiblaTasbeehTests */,
 				769044EF2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests */,
 				769044D42FBE1B7100B486B9 /* Products */,
+				769044FF2FBE1DBA00B486B9 /* PrayerModels.swift */,
+				769045012FBE1DE300B486B9 /* PrayerTimeCalculator.swift */,
+				769045032FBE1DFB00B486B9 /* PrayerNotificationManager.swift */,
+				769045052FBE1E0900B486B9 /* UserLocationProvider.swift */,
+				769045072FBE1E5600B486B9 /* PrayerTimesView.swift */,
+				769046FC2FBE288800B486B9 /* QiblaDirectionTabView.swift */,
+				7690470E2FBE2E4100B486B9 /* TasbeehTabView.swift */,
+				769047162FBE648D00B486B9 /* PrayerTimesViewModel.swift */,
+				769047182FBE64B700B486B9 /* ContentViewModel.swift */,
+				7690471A2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift */,
+				7690471C2FBE64C600B486B9 /* TasbeehTabViewModel.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -112,6 +154,9 @@
 			);
 			name = AzaanQiblaTasbeeh;
 			packageProductDependencies = (
+				769046FF2FBE2BC200B486B9 /* QiblaFinder */,
+				769047112FBE2EE600B486B9 /* TasbeehCounter */,
+				769047142FBE50F800B486B9 /* EventLogger */,
 			);
 			productName = AzaanQiblaTasbeeh;
 			productReference = 769044D32FBE1B7100B486B9 /* AzaanQiblaTasbeeh.app */;
@@ -195,6 +240,11 @@
 			);
 			mainGroup = 769044CA2FBE1B7100B486B9;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				769046FE2FBE2BC200B486B9 /* XCLocalSwiftPackageReference "QiblaFinder" */,
+				769047102FBE2EE600B486B9 /* XCLocalSwiftPackageReference "TasbeehCounter" */,
+				769047132FBE50F800B486B9 /* XCLocalSwiftPackageReference "EventLogger" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 769044D42FBE1B7100B486B9 /* Products */;
 			projectDirPath = "";
@@ -236,6 +286,17 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				769045082FBE1E5600B486B9 /* PrayerTimesView.swift in Sources */,
+				7690470F2FBE2E4100B486B9 /* TasbeehTabView.swift in Sources */,
+				769045062FBE1E0900B486B9 /* UserLocationProvider.swift in Sources */,
+				769045002FBE1DBA00B486B9 /* PrayerModels.swift in Sources */,
+				769045042FBE1DFB00B486B9 /* PrayerNotificationManager.swift in Sources */,
+				7690471B2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift in Sources */,
+				769047192FBE64B700B486B9 /* ContentViewModel.swift in Sources */,
+				769045022FBE1DE300B486B9 /* PrayerTimeCalculator.swift in Sources */,
+				769046FD2FBE288800B486B9 /* QiblaDirectionTabView.swift in Sources */,
+				769047172FBE648D00B486B9 /* PrayerTimesViewModel.swift in Sources */,
+				7690471D2FBE64C600B486B9 /* TasbeehTabViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -578,6 +639,36 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		769046FE2FBE2BC200B486B9 /* XCLocalSwiftPackageReference "QiblaFinder" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = QiblaFinder;
+		};
+		769047102FBE2EE600B486B9 /* XCLocalSwiftPackageReference "TasbeehCounter" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = TasbeehCounter;
+		};
+		769047132FBE50F800B486B9 /* XCLocalSwiftPackageReference "EventLogger" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = EventLogger;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		769046FF2FBE2BC200B486B9 /* QiblaFinder */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = QiblaFinder;
+		};
+		769047112FBE2EE600B486B9 /* TasbeehCounter */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = TasbeehCounter;
+		};
+		769047142FBE50F800B486B9 /* EventLogger */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = EventLogger;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 769044CB2FBE1B7100B486B9 /* Project object */;
 }

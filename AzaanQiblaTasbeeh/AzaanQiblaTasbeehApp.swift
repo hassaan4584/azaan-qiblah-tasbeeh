@@ -7,9 +7,41 @@
 
 import SwiftUI
 import SwiftData
+import UIKit
+import UserNotifications
+
+final class PrayerNotificationDelegate: NSObject, UIApplicationDelegate, UNUserNotificationCenterDelegate {
+    func application(
+        _ application: UIApplication,
+        didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+    ) -> Bool {
+        UNUserNotificationCenter.current().delegate = self
+        return true
+    }
+
+    func applicationDidBecomeActive(_ application: UIApplication) {
+        Task {
+            await PrayerNotificationManager.shared.removeDeliveredPrayerNotifications()
+        }
+    }
+
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        willPresent notification: UNNotification,
+        withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
+    ) {
+        Task {
+            await PrayerNotificationManager.shared.removeDeliveredPrayerNotifications(
+                keeping: notification.request.identifier
+            )
+        }
+        completionHandler([.banner, .list, .sound])
+    }
+}
 
 @main
 struct AzaanQiblaTasbeehApp: App {
+    @UIApplicationDelegateAdaptor(PrayerNotificationDelegate.self) private var notificationDelegate
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([
             Item.self,
