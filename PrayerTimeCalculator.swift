@@ -21,6 +21,7 @@ enum PrayerTimeCalculator {
         for date: Date,
         coordinates: PrayerCoordinates,
         method: PrayerCalculationMethod,
+        highLatitudeAdjustment: HighLatitudeAdjustmentMethod = .defaultMethod,
         timeZone: TimeZone = .current
     ) -> DailyPrayerSchedule {
         var calendar = Calendar(identifier: .gregorian)
@@ -28,8 +29,20 @@ enum PrayerTimeCalculator {
 
         let startOfDay = calendar.startOfDay(for: date)
         let tomorrow = calendar.date(byAdding: .day, value: 1, to: startOfDay) ?? startOfDay.addingTimeInterval(86_400)
-        let todayMoments = moments(for: startOfDay, coordinates: coordinates, method: method, timeZone: timeZone)
-        let tomorrowMoments = moments(for: tomorrow, coordinates: coordinates, method: method, timeZone: timeZone)
+        let todayMoments = moments(
+            for: startOfDay,
+            coordinates: coordinates,
+            method: method,
+            highLatitudeAdjustment: highLatitudeAdjustment,
+            timeZone: timeZone
+        )
+        let tomorrowMoments = moments(
+            for: tomorrow,
+            coordinates: coordinates,
+            method: method,
+            highLatitudeAdjustment: highLatitudeAdjustment,
+            timeZone: timeZone
+        )
 
         let windows = [
             PrayerTimeWindow(prayer: .fajr, startTime: todayMoments.fajr, endTime: todayMoments.sunrise),
@@ -46,6 +59,7 @@ enum PrayerTimeCalculator {
         for date: Date,
         coordinates: PrayerCoordinates,
         method: PrayerCalculationMethod,
+        highLatitudeAdjustment: HighLatitudeAdjustmentMethod,
         timeZone: TimeZone
     ) -> PrayerMoments {
         var calendar = Calendar(identifier: .gregorian)
@@ -77,11 +91,25 @@ enum PrayerTimeCalculator {
             latitude: coordinates.latitude,
             declination: declination
         )
-        let fajrOffset = hourAngleMinutes(
+        let sunriseMinutes = solarNoonMinutes - sunriseOffset
+        let maghribMinutes = solarNoonMinutes + sunriseOffset
+        let nightLengthMinutes = max(0.0, 1_440.0 - (maghribMinutes - sunriseMinutes))
+        let fajrMinutes: Double
+        if let fajrOffset = hourAngleMinutesIfReachable(
             forSolarAltitude: -method.fajrAngle,
             latitude: coordinates.latitude,
             declination: declination
-        )
+        ) {
+            fajrMinutes = solarNoonMinutes - fajrOffset
+        } else {
+            fajrMinutes = sunriseMinutes - (
+                nightLengthMinutes * highLatitudeNightPortion(
+                    for: method.fajrAngle,
+                    adjustment: highLatitudeAdjustment
+                )
+            )
+        }
+
         let dhuhrMinutes = solarNoonMinutes + 1.0
         let asrAltitude = asrSolarAltitude(
             latitude: coordinates.latitude,
@@ -94,22 +122,30 @@ enum PrayerTimeCalculator {
             declination: declination
         )
 
-        let maghribMinutes = solarNoonMinutes + sunriseOffset
         let ishaMinutes: Double
         if let interval = method.ishaIntervalMinutes {
             ishaMinutes = maghribMinutes + interval
         } else {
-            let ishaOffset = hourAngleMinutes(
-                forSolarAltitude: -(method.ishaAngle ?? 17.0),
+            let ishaAngle = method.ishaAngle ?? 17.0
+            if let ishaOffset = hourAngleMinutesIfReachable(
+                forSolarAltitude: -ishaAngle,
                 latitude: coordinates.latitude,
                 declination: declination
-            )
-            ishaMinutes = solarNoonMinutes + ishaOffset
+            ) {
+                ishaMinutes = solarNoonMinutes + ishaOffset
+            } else {
+                ishaMinutes = maghribMinutes + (
+                    nightLengthMinutes * highLatitudeNightPortion(
+                        for: ishaAngle,
+                        adjustment: highLatitudeAdjustment
+                    )
+                )
+            }
         }
 
         return PrayerMoments(
-            fajr: Self.date(fromMinutesAfterMidnight: solarNoonMinutes - fajrOffset, startOfDay: startOfDay, calendar: calendar),
-            sunrise: Self.date(fromMinutesAfterMidnight: solarNoonMinutes - sunriseOffset, startOfDay: startOfDay, calendar: calendar),
+            fajr: Self.date(fromMinutesAfterMidnight: fajrMinutes, startOfDay: startOfDay, calendar: calendar),
+            sunrise: Self.date(fromMinutesAfterMidnight: sunriseMinutes, startOfDay: startOfDay, calendar: calendar),
             dhuhr: Self.date(fromMinutesAfterMidnight: dhuhrMinutes, startOfDay: startOfDay, calendar: calendar),
             asr: Self.date(fromMinutesAfterMidnight: solarNoonMinutes + asrOffset, startOfDay: startOfDay, calendar: calendar),
             maghrib: Self.date(fromMinutesAfterMidnight: maghribMinutes, startOfDay: startOfDay, calendar: calendar),
@@ -117,20 +153,43 @@ enum PrayerTimeCalculator {
         )
     }
 
+    private static func hourAngleMinutesIfReachable(forSolarAltitude altitude: Double, latitude: Double, declination: Double) -> Double? {
+        let cosineValue = cosineHourAngle(forSolarAltitude: altitude, latitude: latitude, declination: declination)
+        guard (-1.0...1.0).contains(cosineValue) else {
+            return nil
+        }
+
+        let hourAngle = acos(cosineValue)
+        return radiansToDegrees(hourAngle) * 4.0
+    }
+
     private static func hourAngleMinutes(forSolarAltitude altitude: Double, latitude: Double, declination: Double) -> Double {
+        let cosineValue = cosineHourAngle(forSolarAltitude: altitude, latitude: latitude, declination: declination)
+        let hourAngle = acos(cosineValue.clamped(to: -1.0...1.0))
+        return radiansToDegrees(hourAngle) * 4.0
+    }
+
+    private static func cosineHourAngle(forSolarAltitude altitude: Double, latitude: Double, declination: Double) -> Double {
         let latitudeRadians = degreesToRadians(latitude)
         let altitudeRadians = degreesToRadians(altitude)
-        let cosineHourAngle = (
+        return (
             sin(altitudeRadians) - sin(latitudeRadians) * sin(declination)
         ) / (cos(latitudeRadians) * cos(declination))
-        let hourAngle = acos(cosineHourAngle.clamped(to: -1.0...1.0))
-        return radiansToDegrees(hourAngle) * 4.0
     }
 
     private static func asrSolarAltitude(latitude: Double, declination: Double, shadowFactor: Double) -> Double {
         let latitudeRadians = degreesToRadians(latitude)
         let angle = atan(1.0 / (shadowFactor + tan(abs(latitudeRadians - declination))))
         return radiansToDegrees(angle)
+    }
+
+    private static func highLatitudeNightPortion(for angle: Double, adjustment: HighLatitudeAdjustmentMethod) -> Double {
+        switch adjustment {
+        case .angleBased:
+            (angle / 60.0).clamped(to: 0.0...0.5)
+        case .oneSeventhOfTheNight:
+            1.0 / 7.0
+        }
     }
 
     private static func date(fromMinutesAfterMidnight minutes: Double, startOfDay: Date, calendar: Calendar) -> Date {

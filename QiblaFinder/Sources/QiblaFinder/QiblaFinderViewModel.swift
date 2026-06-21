@@ -34,7 +34,7 @@ final class QiblaFinderViewModel: NSObject {
         phase = .requestingPermissions
 
         guard await requestCameraPermissionIfNeeded() else {
-            phase = .unavailable("Camera access is needed before the Qibla finder can start.")
+            phase = .unavailable("Camera access is required by this Qibla finder configuration.")
             return
         }
 
@@ -68,7 +68,7 @@ final class QiblaFinderViewModel: NSObject {
 
     private func requestCameraPermissionIfNeeded() async -> Bool {
         guard configuration.requiresCameraPermission else {
-            cameraPermissionGranted = true
+            cameraPermissionGranted = false
             return true
         }
 

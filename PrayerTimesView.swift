@@ -40,6 +40,7 @@ struct PrayerTimesView: View {
             .sheet(isPresented: $viewModel.showingSettings) {
                 PrayerSettingsView(
                     calculationMethodRawValue: $viewModel.calculationMethodRawValue,
+                    highLatitudeAdjustmentRawValue: $viewModel.highLatitudeAdjustmentRawValue,
                     notificationSoundRawValue: $viewModel.notificationSoundRawValue,
                     latitude: $viewModel.latitude,
                     longitude: $viewModel.longitude,
@@ -310,6 +311,7 @@ private enum PrayerTimeRemainingFormatter {
 private struct PrayerSettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @Binding var calculationMethodRawValue: String
+    @Binding var highLatitudeAdjustmentRawValue: String
     @Binding var notificationSoundRawValue: String
     @Binding var latitude: Double
     @Binding var longitude: Double
@@ -330,6 +332,7 @@ private struct PrayerSettingsView: View {
 
     init(
         calculationMethodRawValue: Binding<String>,
+        highLatitudeAdjustmentRawValue: Binding<String>,
         notificationSoundRawValue: Binding<String>,
         latitude: Binding<Double>,
         longitude: Binding<Double>,
@@ -343,6 +346,7 @@ private struct PrayerSettingsView: View {
         onClearCitySearch: @escaping () -> Void
     ) {
         self._calculationMethodRawValue = calculationMethodRawValue
+        self._highLatitudeAdjustmentRawValue = highLatitudeAdjustmentRawValue
         self._notificationSoundRawValue = notificationSoundRawValue
         self._latitude = latitude
         self._longitude = longitude
@@ -384,6 +388,14 @@ private struct PrayerSettingsView: View {
                     Picker("Sound", selection: $notificationSoundRawValue) {
                         ForEach(PrayerNotificationSound.allCases) { sound in
                             Text(sound.title).tag(sound.rawValue)
+                        }
+                    }
+                }
+
+                Section("Advanced") {
+                    Picker("High Latitude Rule", selection: $highLatitudeAdjustmentRawValue) {
+                        ForEach(HighLatitudeAdjustmentMethod.allCases) { method in
+                            Text(method.displayName).tag(method.rawValue)
                         }
                     }
                 }

@@ -37,11 +37,11 @@ public struct QiblaFinderConfiguration: Sendable {
     public init(
         navigationTitle: String = "Qibla Direction",
         introTitle: String = "Find Qibla Direction",
-        introMessage: String = "The finder uses your current location and compass heading to point toward the Kaaba. Camera access can be used later for an augmented direction overlay.",
+        introMessage: String = "The finder uses your current location and compass heading to point toward the Kaaba.",
         findButtonTitle: String = "Find Direction",
         targetCoordinate: QiblaCoordinate = .kaaba,
         desiredLocationAccuracy: CLLocationAccuracy = kCLLocationAccuracyHundredMeters,
-        requiresCameraPermission: Bool = true,
+        requiresCameraPermission: Bool = false,
         introCompletionStorageKey: String = "qiblaFinder.hasCompletedIntro"
     ) {
         self.navigationTitle = navigationTitle

@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		7665F24C2FC44EA7008BE382 /* PrayerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7665F24B2FC44EA7008BE382 /* PrayerActivityAttributes.swift */; };
+		7665F24E2FC44EBC008BE382 /* PrayerLiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7665F24D2FC44EBC008BE382 /* PrayerLiveActivityManager.swift */; };
 		769045002FBE1DBA00B486B9 /* PrayerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769044FF2FBE1DBA00B486B9 /* PrayerModels.swift */; };
 		769045022FBE1DE300B486B9 /* PrayerTimeCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045012FBE1DE300B486B9 /* PrayerTimeCalculator.swift */; };
 		769045042FBE1DFB00B486B9 /* PrayerNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045032FBE1DFB00B486B9 /* PrayerNotificationManager.swift */; };
@@ -41,6 +43,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		7665F24B2FC44EA7008BE382 /* PrayerActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityAttributes.swift; sourceTree = "<group>"; };
+		7665F24D2FC44EBC008BE382 /* PrayerLiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerLiveActivityManager.swift; sourceTree = "<group>"; };
 		769044D32FBE1B7100B486B9 /* AzaanQiblaTasbeeh.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AzaanQiblaTasbeeh.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		769044E22FBE1B7200B486B9 /* AzaanQiblaTasbeehTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AzaanQiblaTasbeehTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		769044EC2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AzaanQiblaTasbeehUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -103,6 +107,13 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		7665F2462FC44AC7008BE382 /* PrayerLiveActivityExtension */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = PrayerLiveActivityExtension;
+			sourceTree = "<group>";
+		};
 		769044CA2FBE1B7100B486B9 = {
 			isa = PBXGroup;
 			children = (
@@ -121,6 +132,9 @@
 				769047182FBE64B700B486B9 /* ContentViewModel.swift */,
 				7690471A2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift */,
 				7690471C2FBE64C600B486B9 /* TasbeehTabViewModel.swift */,
+				7665F2462FC44AC7008BE382 /* PrayerLiveActivityExtension */,
+				7665F24B2FC44EA7008BE382 /* PrayerActivityAttributes.swift */,
+				7665F24D2FC44EBC008BE382 /* PrayerLiveActivityManager.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -286,10 +300,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7665F24C2FC44EA7008BE382 /* PrayerActivityAttributes.swift in Sources */,
 				769045082FBE1E5600B486B9 /* PrayerTimesView.swift in Sources */,
 				7690470F2FBE2E4100B486B9 /* TasbeehTabView.swift in Sources */,
 				769045062FBE1E0900B486B9 /* UserLocationProvider.swift in Sources */,
 				769045002FBE1DBA00B486B9 /* PrayerModels.swift in Sources */,
+				7665F24E2FC44EBC008BE382 /* PrayerLiveActivityManager.swift in Sources */,
 				769045042FBE1DFB00B486B9 /* PrayerNotificationManager.swift in Sources */,
 				7690471B2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift in Sources */,
 				769047192FBE64B700B486B9 /* ContentViewModel.swift in Sources */,

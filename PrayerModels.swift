@@ -127,6 +127,24 @@ enum PrayerCalculationMethod: String, CaseIterable, Identifiable, Sendable {
     var asrShadowFactor: Double { 1.0 }
 }
 
+enum HighLatitudeAdjustmentMethod: String, CaseIterable, Identifiable, Sendable {
+    case angleBased
+    case oneSeventhOfTheNight
+
+    static let defaultMethod: HighLatitudeAdjustmentMethod = .angleBased
+
+    var id: String { rawValue }
+
+    var displayName: String {
+        switch self {
+        case .angleBased:
+            "Angle-Based"
+        case .oneSeventhOfTheNight:
+            "One-Seventh of Night"
+        }
+    }
+}
+
 enum PrayerNotificationSound: String, CaseIterable, Identifiable, Sendable {
     case systemDefault
     case silent

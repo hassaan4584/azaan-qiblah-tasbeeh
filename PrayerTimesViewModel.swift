@@ -15,6 +15,9 @@ final class PrayerTimesViewModel {
     var calculationMethodRawValue: String {
         didSet { save(calculationMethodRawValue, forKey: Self.calculationMethodKey) }
     }
+    var highLatitudeAdjustmentRawValue: String {
+        didSet { save(highLatitudeAdjustmentRawValue, forKey: Self.highLatitudeAdjustmentKey) }
+    }
     var notificationSoundRawValue: String {
         didSet { save(notificationSoundRawValue, forKey: Self.notificationSoundKey) }
     }
@@ -47,6 +50,7 @@ final class PrayerTimesViewModel {
     private(set) var citySearchErrorMessage: String?
 
     private static let calculationMethodKey = "prayer.calculationMethod"
+    private static let highLatitudeAdjustmentKey = "prayer.highLatitudeAdjustment"
     private static let notificationSoundKey = "prayer.notificationSound"
     private static let enabledNotificationsKey = "prayer.enabledNotifications"
     private static let latitudeKey = "prayer.latitude"
@@ -68,6 +72,7 @@ final class PrayerTimesViewModel {
         self.userDefaults = userDefaults
         self.locationProvider = locationProvider ?? UserLocationProvider()
         self.calculationMethodRawValue = userDefaults.string(forKey: Self.calculationMethodKey) ?? PrayerCalculationMethod.defaultMethod.rawValue
+        self.highLatitudeAdjustmentRawValue = userDefaults.string(forKey: Self.highLatitudeAdjustmentKey) ?? HighLatitudeAdjustmentMethod.defaultMethod.rawValue
         self.notificationSoundRawValue = userDefaults.string(forKey: Self.notificationSoundKey) ?? PrayerNotificationSound.systemDefault.rawValue
         self.enabledNotificationsRawValue = userDefaults.string(forKey: Self.enabledNotificationsKey) ?? ""
 
@@ -82,6 +87,10 @@ final class PrayerTimesViewModel {
 
     var calculationMethod: PrayerCalculationMethod {
         PrayerCalculationMethod(rawValue: calculationMethodRawValue) ?? .defaultMethod
+    }
+
+    var highLatitudeAdjustment: HighLatitudeAdjustmentMethod {
+        HighLatitudeAdjustmentMethod(rawValue: highLatitudeAdjustmentRawValue) ?? .defaultMethod
     }
 
     var notificationSound: PrayerNotificationSound {
@@ -127,6 +136,7 @@ final class PrayerTimesViewModel {
     var rescheduleKey: String {
         [
             calculationMethodRawValue,
+            highLatitudeAdjustmentRawValue,
             notificationSoundRawValue,
             enabledNotificationsRawValue,
             latitude.formatted(),
@@ -141,6 +151,7 @@ final class PrayerTimesViewModel {
             for: date,
             coordinates: coordinates,
             method: calculationMethod,
+            highLatitudeAdjustment: highLatitudeAdjustment,
             timeZone: scheduleTimeZone
         )
     }
@@ -379,7 +390,9 @@ final class PrayerTimesViewModel {
         await PrayerNotificationManager.shared.rescheduleNotifications(
             enabledPrayers: enabledPrayers,
             calculationMethod: calculationMethod,
+            highLatitudeAdjustment: highLatitudeAdjustment,
             coordinates: coordinates,
+            locationName: locationName,
             timeZone: scheduleTimeZone,
             sound: notificationSound
         )
