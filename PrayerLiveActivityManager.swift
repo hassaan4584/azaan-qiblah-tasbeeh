@@ -12,7 +12,7 @@ import Foundation
 final class PrayerLiveActivityManager {
     static let shared = PrayerLiveActivityManager()
 
-    private static let leadTime: TimeInterval = 3_600
+    private static let leadTime: TimeInterval = 7_200
     private static let maxScheduledActivities = 5
 
     private init() {}

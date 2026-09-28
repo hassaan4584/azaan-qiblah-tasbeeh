@@ -239,6 +239,38 @@ final class PrayerTimesViewModel {
         await rescheduleNotifications(enabledPrayers: enabledNotifications)
     }
 
+    func rescheduleLiveActivities() async {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = scheduleTimeZone
+        let startOfToday = calendar.startOfDay(for: Date())
+        let now = Date()
+        var windows: [PrayerTimeWindow] = []
+
+        for dayOffset in 0..<2 {
+            guard let date = calendar.date(byAdding: .day, value: dayOffset, to: startOfToday) else {
+                continue
+            }
+
+            let schedule = PrayerTimeCalculator.schedule(
+                for: date,
+                coordinates: coordinates,
+                method: calculationMethod,
+                highLatitudeAdjustment: highLatitudeAdjustment,
+                timeZone: scheduleTimeZone
+            )
+
+            for window in schedule.windows where window.endTime > now.addingTimeInterval(30) {
+                windows.append(window)
+            }
+        }
+
+        await PrayerLiveActivityManager.shared.rescheduleActivities(
+            for: windows,
+            locationName: locationName,
+            now: now
+        )
+    }
+
     func saveLocation(
         name: String,
         latitude: Double,

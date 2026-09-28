@@ -43,13 +43,11 @@ final class PrayerNotificationManager {
         await removePendingPrayerNotifications()
 
         guard !enabledPrayers.isEmpty else {
-            await PrayerLiveActivityManager.shared.cancelPrayerActivities()
             return
         }
 
         let settings = await notificationSettings()
         guard settings.authorizationStatus.allowsScheduling else {
-            await PrayerLiveActivityManager.shared.cancelPrayerActivities()
             return
         }
 
@@ -57,7 +55,6 @@ final class PrayerNotificationManager {
         calendar.timeZone = timeZone
         let startOfToday = calendar.startOfDay(for: Date())
         let now = Date()
-        var liveActivityWindows: [PrayerTimeWindow] = []
 
         for dayOffset in 0..<7 {
             guard let date = calendar.date(byAdding: .day, value: dayOffset, to: startOfToday) else {
@@ -73,10 +70,6 @@ final class PrayerNotificationManager {
             )
 
             for window in schedule.windows where enabledPrayers.contains(window.prayer) {
-                if window.endTime > now.addingTimeInterval(30) {
-                    liveActivityWindows.append(window)
-                }
-
                 guard window.startTime > now.addingTimeInterval(30) else {
                     continue
                 }
@@ -85,12 +78,6 @@ final class PrayerNotificationManager {
                 try? await add(request)
             }
         }
-
-        await PrayerLiveActivityManager.shared.rescheduleActivities(
-            for: liveActivityWindows,
-            locationName: locationName,
-            now: now
-        )
     }
 
     func removeDeliveredPrayerNotifications(currentPrayer: Prayer? = nil, keeping keptIdentifier: String? = nil) async {

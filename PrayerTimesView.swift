@@ -69,6 +69,7 @@ struct PrayerTimesView: View {
             }
             .task(id: viewModel.rescheduleKey) {
                 await viewModel.rescheduleNotifications()
+                await viewModel.rescheduleLiveActivities()
             }
         }
     }
