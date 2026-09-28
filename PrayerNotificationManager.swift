@@ -106,9 +106,12 @@ final class PrayerNotificationManager {
         calendar: Calendar,
         sound: PrayerNotificationSound
     ) -> UNNotificationRequest {
+        let startTimeText = notificationTimeText(for: window.startTime, timeZone: calendar.timeZone)
+        let endTimeText = notificationTimeText(for: window.endTime, timeZone: calendar.timeZone)
+
         let content = UNMutableNotificationContent()
-        content.title = "Time for \(window.prayer.title)"
-        content.body = "\(window.prayer.title) time has started."
+        content.title = "\(window.prayer.title) time started at \(startTimeText)"
+        content.body = "\(window.prayer.title) time will end at \(endTimeText)"
         content.threadIdentifier = Self.threadIdentifier
         content.userInfo = ["prayer": window.prayer.rawValue]
 
@@ -123,6 +126,15 @@ final class PrayerNotificationManager {
             content: content,
             trigger: trigger
         )
+    }
+
+    private func notificationTimeText(for date: Date, timeZone: TimeZone) -> String {
+        let formatter = DateFormatter()
+        formatter.locale = .current
+        formatter.timeZone = timeZone
+        formatter.dateStyle = .none
+        formatter.timeStyle = .short
+        return formatter.string(from: date)
     }
 
     private func removePendingPrayerNotifications() async {
