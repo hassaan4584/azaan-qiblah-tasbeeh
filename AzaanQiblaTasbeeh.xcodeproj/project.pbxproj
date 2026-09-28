@@ -7,8 +7,6 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		7665F24C2FC44EA7008BE382 /* PrayerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7665F24B2FC44EA7008BE382 /* PrayerActivityAttributes.swift */; };
-		7665F24E2FC44EBC008BE382 /* PrayerLiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7665F24D2FC44EBC008BE382 /* PrayerLiveActivityManager.swift */; };
 		769045002FBE1DBA00B486B9 /* PrayerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769044FF2FBE1DBA00B486B9 /* PrayerModels.swift */; };
 		769045022FBE1DE300B486B9 /* PrayerTimeCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045012FBE1DE300B486B9 /* PrayerTimeCalculator.swift */; };
 		769045042FBE1DFB00B486B9 /* PrayerNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045032FBE1DFB00B486B9 /* PrayerNotificationManager.swift */; };
@@ -23,9 +21,6 @@
 		769047192FBE64B700B486B9 /* ContentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769047182FBE64B700B486B9 /* ContentViewModel.swift */; };
 		7690471B2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7690471A2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift */; };
 		7690471D2FBE64C600B486B9 /* TasbeehTabViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7690471C2FBE64C600B486B9 /* TasbeehTabViewModel.swift */; };
-		76A80C9B2FEB260000EF039F /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76A80C9A2FEB260000EF039F /* WidgetKit.framework */; };
-		76A80C9D2FEB260000EF039F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76A80C9C2FEB260000EF039F /* SwiftUI.framework */; };
-		76A80CAE2FEB260100EF039F /* AzaanTimerExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 76A80C982FEB260000EF039F /* AzaanTimerExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -43,13 +38,6 @@
 			remoteGlobalIDString = 769044D22FBE1B7100B486B9;
 			remoteInfo = AzaanQiblaTasbeeh;
 		};
-		76A80CAC2FEB260100EF039F /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 769044CB2FBE1B7100B486B9 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 76A80C972FEB260000EF039F;
-			remoteInfo = AzaanTimerExtension;
-		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -59,7 +47,6 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
-				76A80CAE2FEB260100EF039F /* AzaanTimerExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -67,8 +54,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		7665F24B2FC44EA7008BE382 /* PrayerActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityAttributes.swift; sourceTree = "<group>"; };
-		7665F24D2FC44EBC008BE382 /* PrayerLiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerLiveActivityManager.swift; sourceTree = "<group>"; };
 		769044D32FBE1B7100B486B9 /* AzaanQiblaTasbeeh.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AzaanQiblaTasbeeh.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		769044E22FBE1B7200B486B9 /* AzaanQiblaTasbeehTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AzaanQiblaTasbeehTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		769044EC2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AzaanQiblaTasbeehUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -83,20 +68,9 @@
 		769047182FBE64B700B486B9 /* ContentViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewModel.swift; sourceTree = "<group>"; };
 		7690471A2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QiblaDirectionTabViewModel.swift; sourceTree = "<group>"; };
 		7690471C2FBE64C600B486B9 /* TasbeehTabViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TasbeehTabViewModel.swift; sourceTree = "<group>"; };
-		76A80C982FEB260000EF039F /* AzaanTimerExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = AzaanTimerExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		76A80C9A2FEB260000EF039F /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		76A80C9C2FEB260000EF039F /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
-
-/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		76A80CB22FEB260100EF039F /* Exceptions for "AzaanTimer" folder in "AzaanTimerExtension" target */ = {
-			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-			membershipExceptions = (
-				Info.plist,
-			);
-			target = 76A80C972FEB260000EF039F /* AzaanTimerExtension */;
-		};
-/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		769044D52FBE1B7100B486B9 /* AzaanQiblaTasbeeh */ = {
@@ -112,14 +86,6 @@
 		769044EF2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = AzaanQiblaTasbeehUITests;
-			sourceTree = "<group>";
-		};
-		76A80C9E2FEB260000EF039F /* AzaanTimer */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				76A80CB22FEB260100EF039F /* Exceptions for "AzaanTimer" folder in "AzaanTimerExtension" target */,
-			);
-			path = AzaanTimer;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -149,32 +115,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		76A80C952FEB260000EF039F /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				76A80C9D2FEB260000EF039F /* SwiftUI.framework in Frameworks */,
-				76A80C9B2FEB260000EF039F /* WidgetKit.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		7665F2462FC44AC7008BE382 /* PrayerLiveActivityExtension */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = PrayerLiveActivityExtension;
-			sourceTree = "<group>";
-		};
 		769044CA2FBE1B7100B486B9 = {
 			isa = PBXGroup;
 			children = (
 				769044D52FBE1B7100B486B9 /* AzaanQiblaTasbeeh */,
 				769044E52FBE1B7200B486B9 /* AzaanQiblaTasbeehTests */,
 				769044EF2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests */,
-				76A80C9E2FEB260000EF039F /* AzaanTimer */,
 				76A80C992FEB260000EF039F /* Frameworks */,
 				769044D42FBE1B7100B486B9 /* Products */,
 				769044FF2FBE1DBA00B486B9 /* PrayerModels.swift */,
@@ -188,9 +137,6 @@
 				769047182FBE64B700B486B9 /* ContentViewModel.swift */,
 				7690471A2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift */,
 				7690471C2FBE64C600B486B9 /* TasbeehTabViewModel.swift */,
-				7665F2462FC44AC7008BE382 /* PrayerLiveActivityExtension */,
-				7665F24B2FC44EA7008BE382 /* PrayerActivityAttributes.swift */,
-				7665F24D2FC44EBC008BE382 /* PrayerLiveActivityManager.swift */,
 			);
 			sourceTree = "<group>";
 		};
@@ -200,7 +146,6 @@
 				769044D32FBE1B7100B486B9 /* AzaanQiblaTasbeeh.app */,
 				769044E22FBE1B7200B486B9 /* AzaanQiblaTasbeehTests.xctest */,
 				769044EC2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests.xctest */,
-				76A80C982FEB260000EF039F /* AzaanTimerExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -229,7 +174,6 @@
 			buildRules = (
 			);
 			dependencies = (
-				76A80CAD2FEB260100EF039F /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				769044D52FBE1B7100B486B9 /* AzaanQiblaTasbeeh */,
@@ -290,28 +234,6 @@
 			productReference = 769044EC2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
-		76A80C972FEB260000EF039F /* AzaanTimerExtension */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 76A80CB32FEB260100EF039F /* Build configuration list for PBXNativeTarget "AzaanTimerExtension" */;
-			buildPhases = (
-				76A80C942FEB260000EF039F /* Sources */,
-				76A80C952FEB260000EF039F /* Frameworks */,
-				76A80C962FEB260000EF039F /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			fileSystemSynchronizedGroups = (
-				76A80C9E2FEB260000EF039F /* AzaanTimer */,
-			);
-			name = AzaanTimerExtension;
-			packageProductDependencies = (
-			);
-			productName = AzaanTimerExtension;
-			productReference = 76A80C982FEB260000EF039F /* AzaanTimerExtension.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -332,9 +254,6 @@
 					769044EB2FBE1B7200B486B9 = {
 						CreatedOnToolsVersion = 26.5;
 						TestTargetID = 769044D22FBE1B7100B486B9;
-					};
-					76A80C972FEB260000EF039F = {
-						CreatedOnToolsVersion = 26.5;
 					};
 				};
 			};
@@ -360,7 +279,6 @@
 				769044D22FBE1B7100B486B9 /* AzaanQiblaTasbeeh */,
 				769044E12FBE1B7200B486B9 /* AzaanQiblaTasbeehTests */,
 				769044EB2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests */,
-				76A80C972FEB260000EF039F /* AzaanTimerExtension */,
 			);
 		};
 /* End PBXProject section */
@@ -387,13 +305,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		76A80C962FEB260000EF039F /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -401,12 +312,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7665F24C2FC44EA7008BE382 /* PrayerActivityAttributes.swift in Sources */,
 				769045082FBE1E5600B486B9 /* PrayerTimesView.swift in Sources */,
 				7690470F2FBE2E4100B486B9 /* TasbeehTabView.swift in Sources */,
 				769045062FBE1E0900B486B9 /* UserLocationProvider.swift in Sources */,
 				769045002FBE1DBA00B486B9 /* PrayerModels.swift in Sources */,
-				7665F24E2FC44EBC008BE382 /* PrayerLiveActivityManager.swift in Sources */,
 				769045042FBE1DFB00B486B9 /* PrayerNotificationManager.swift in Sources */,
 				7690471B2FBE64C000B486B9 /* QiblaDirectionTabViewModel.swift in Sources */,
 				769047192FBE64B700B486B9 /* ContentViewModel.swift in Sources */,
@@ -431,13 +340,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		76A80C942FEB260000EF039F /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -450,11 +352,6 @@
 			isa = PBXTargetDependency;
 			target = 769044D22FBE1B7100B486B9 /* AzaanQiblaTasbeeh */;
 			targetProxy = 769044ED2FBE1B7200B486B9 /* PBXContainerItemProxy */;
-		};
-		76A80CAD2FEB260100EF039F /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 76A80C972FEB260000EF039F /* AzaanTimerExtension */;
-			targetProxy = 76A80CAC2FEB260100EF039F /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -732,66 +629,6 @@
 			};
 			name = Release;
 		};
-		76A80CB02FEB260100EF039F /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = A9Q57L84LX;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = AzaanTimer/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AzaanTimer;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.haiga.AzaanQiblahTasbeeh.AzaanTimer;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
-		76A80CB12FEB260100EF039F /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = A9Q57L84LX;
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = AzaanTimer/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = AzaanTimer;
-				INFOPLIST_KEY_NSHumanReadableCopyright = "";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.haiga.AzaanQiblahTasbeeh.AzaanTimer;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SKIP_INSTALL = YES;
-				STRING_CATALOG_GENERATE_SYMBOLS = YES;
-				SWIFT_APPROACHABLE_CONCURRENCY = YES;
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Release;
-		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -827,15 +664,6 @@
 			buildConfigurations = (
 				769044FD2FBE1B7200B486B9 /* Debug */,
 				769044FE2FBE1B7200B486B9 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		76A80CB32FEB260100EF039F /* Build configuration list for PBXNativeTarget "AzaanTimerExtension" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				76A80CB02FEB260100EF039F /* Debug */,
-				76A80CB12FEB260100EF039F /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
