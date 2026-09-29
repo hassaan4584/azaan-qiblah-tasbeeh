@@ -8,6 +8,7 @@
 import CoreLocation
 import Foundation
 import Observation
+import ActivityKit
 
 @MainActor
 @Observable
@@ -416,7 +417,21 @@ final class PrayerTimesViewModel {
         timeZone.localizedName(for: .shortGeneric, locale: .current) ?? timeZone.identifier
     }
 
-
+  func startLiveActivity(for prayer: Prayer) {
+    let now = Date()
+    guard let window = schedule(for: now).window(for: prayer) else {
+      return
+    }
+    
+    Task {
+      await PrayerActivityManager.shared.startActivity(
+        for: prayer,
+        window: window,
+        locationName: locationName
+      )
+    }
+  }
+  
 }
 
 private extension Array where Element == PrayerCitySearchResult {

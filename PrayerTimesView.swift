@@ -24,7 +24,8 @@ struct PrayerTimesView: View {
                     isLoadingCurrentCity: viewModel.isLoadingCurrentCity,
                     timeZoneName: viewModel.scheduleTimeZoneDisplayName,
                     onUseCurrentCity: viewModel.useCurrentCity,
-                    onToggleNotification: viewModel.toggleNotification(for:)
+                    onToggleNotification: viewModel.toggleNotification(for:),
+                    onStartLiveActivity: viewModel.startLiveActivity(for:)
                 )
             }
             .navigationTitle("Prayer Times")
@@ -84,6 +85,7 @@ private struct PrayerScheduleContent: View {
     let timeZoneName: String
     let onUseCurrentCity: () -> Void
     let onToggleNotification: (Prayer) -> Void
+    let onStartLiveActivity: (Prayer) -> Void
 
     private var currentPrayer: Prayer? {
         currentWindow?.prayer
@@ -132,7 +134,8 @@ private struct PrayerScheduleContent: View {
                         currentPrayerEndTime: currentPrayer == window.prayer ? currentWindow?.endTime : nil,
                         timeZone: schedule.timeZone,
                         notificationsEnabled: enabledNotifications.contains(window.prayer),
-                        onToggleNotification: { onToggleNotification(window.prayer) }
+                        onToggleNotification: { onToggleNotification(window.prayer) },
+                        onStartLiveActivity: { if currentPrayer == window.prayer { onStartLiveActivity(window.prayer) } }
                     )
                 }
             }
@@ -230,6 +233,7 @@ private struct PrayerTimeRow: View {
     let timeZone: TimeZone
     let notificationsEnabled: Bool
     let onToggleNotification: () -> Void
+    let onStartLiveActivity: () -> Void
 
     var body: some View {
         HStack(spacing: 14) {
@@ -251,6 +255,7 @@ private struct PrayerTimeRow: View {
                             .padding(.vertical, 3)
                             .background(.green, in: Capsule())
                     }
+                  
                 }
 
                 Text(timingText)
@@ -274,6 +279,15 @@ private struct PrayerTimeRow: View {
                 }
                 .buttonStyle(.borderless)
                 .foregroundStyle(notificationsEnabled ? Color.accentColor : Color.secondary)
+
+                if isCurrentPrayer {
+                    Button(action: onStartLiveActivity) {
+                        Label("Start Live Activity", systemImage: "livephoto")
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+                    .tint(.green)
+                }
             }
         }
         .accessibilityElement(children: .combine)

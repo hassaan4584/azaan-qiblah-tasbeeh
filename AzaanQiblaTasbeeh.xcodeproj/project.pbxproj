@@ -7,6 +7,12 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		762DDCCC306B950000A19110 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76A80C9A2FEB260000EF039F /* WidgetKit.framework */; };
+		762DDCCD306B950000A19110 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 76A80C9C2FEB260000EF039F /* SwiftUI.framework */; };
+		762DDCDE306B950100A19110 /* PrayerLiveActivityExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 762DDCCB306B950000A19110 /* PrayerLiveActivityExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		762DDCE4306B959800A19110 /* PrayerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762DDCE3306B959800A19110 /* PrayerActivityAttributes.swift */; };
+		762DDCEA306B969A00A19110 /* PrayerActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762DDCE9306B969A00A19110 /* PrayerActivityManager.swift */; };
+		762DDCEB306B977F00A19110 /* PrayerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 762DDCE3306B959800A19110 /* PrayerActivityAttributes.swift */; };
 		769045002FBE1DBA00B486B9 /* PrayerModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769044FF2FBE1DBA00B486B9 /* PrayerModels.swift */; };
 		769045022FBE1DE300B486B9 /* PrayerTimeCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045012FBE1DE300B486B9 /* PrayerTimeCalculator.swift */; };
 		769045042FBE1DFB00B486B9 /* PrayerNotificationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 769045032FBE1DFB00B486B9 /* PrayerNotificationManager.swift */; };
@@ -24,6 +30,13 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		762DDCDC306B950100A19110 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 769044CB2FBE1B7100B486B9 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 762DDCCA306B950000A19110;
+			remoteInfo = PrayerLiveActivityExtension;
+		};
 		769044E32FBE1B7200B486B9 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 769044CB2FBE1B7100B486B9 /* Project object */;
@@ -47,6 +60,7 @@
 			dstPath = "";
 			dstSubfolderSpec = 13;
 			files = (
+				762DDCDE306B950100A19110 /* PrayerLiveActivityExtension.appex in Embed Foundation Extensions */,
 			);
 			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
@@ -54,6 +68,9 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		762DDCCB306B950000A19110 /* PrayerLiveActivityExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = PrayerLiveActivityExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		762DDCE3306B959800A19110 /* PrayerActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityAttributes.swift; sourceTree = "<group>"; };
+		762DDCE9306B969A00A19110 /* PrayerActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerActivityManager.swift; sourceTree = "<group>"; };
 		769044D32FBE1B7100B486B9 /* AzaanQiblaTasbeeh.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AzaanQiblaTasbeeh.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		769044E22FBE1B7200B486B9 /* AzaanQiblaTasbeehTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AzaanQiblaTasbeehTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		769044EC2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = AzaanQiblaTasbeehUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -72,7 +89,26 @@
 		76A80C9C2FEB260000EF039F /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		762DDCDF306B950100A19110 /* Exceptions for "PrayerLiveActivity" folder in "PrayerLiveActivityExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 762DDCCA306B950000A19110 /* PrayerLiveActivityExtension */;
+		};
+
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		762DDCCE306B950000A19110 /* PrayerLiveActivity */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				762DDCDF306B950100A19110 /* Exceptions for "PrayerLiveActivity" folder in "PrayerLiveActivityExtension" target */,
+			);
+			path = PrayerLiveActivity;
+			sourceTree = "<group>";
+		};
 		769044D52FBE1B7100B486B9 /* AzaanQiblaTasbeeh */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = AzaanQiblaTasbeeh;
@@ -91,6 +127,15 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		762DDCC8306B950000A19110 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				762DDCCD306B950000A19110 /* SwiftUI.framework in Frameworks */,
+				762DDCCC306B950000A19110 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		769044D02FBE1B7100B486B9 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -121,9 +166,12 @@
 		769044CA2FBE1B7100B486B9 = {
 			isa = PBXGroup;
 			children = (
+				762DDCE9306B969A00A19110 /* PrayerActivityManager.swift */,
+				762DDCE3306B959800A19110 /* PrayerActivityAttributes.swift */,
 				769044D52FBE1B7100B486B9 /* AzaanQiblaTasbeeh */,
 				769044E52FBE1B7200B486B9 /* AzaanQiblaTasbeehTests */,
 				769044EF2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests */,
+				762DDCCE306B950000A19110 /* PrayerLiveActivity */,
 				76A80C992FEB260000EF039F /* Frameworks */,
 				769044D42FBE1B7100B486B9 /* Products */,
 				769044FF2FBE1DBA00B486B9 /* PrayerModels.swift */,
@@ -146,6 +194,7 @@
 				769044D32FBE1B7100B486B9 /* AzaanQiblaTasbeeh.app */,
 				769044E22FBE1B7200B486B9 /* AzaanQiblaTasbeehTests.xctest */,
 				769044EC2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests.xctest */,
+				762DDCCB306B950000A19110 /* PrayerLiveActivityExtension.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -162,6 +211,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		762DDCCA306B950000A19110 /* PrayerLiveActivityExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 762DDCE0306B950100A19110 /* Build configuration list for PBXNativeTarget "PrayerLiveActivityExtension" */;
+			buildPhases = (
+				762DDCC7306B950000A19110 /* Sources */,
+				762DDCC8306B950000A19110 /* Frameworks */,
+				762DDCC9306B950000A19110 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				762DDCCE306B950000A19110 /* PrayerLiveActivity */,
+			);
+			name = PrayerLiveActivityExtension;
+			packageProductDependencies = (
+			);
+			productName = PrayerLiveActivityExtension;
+			productReference = 762DDCCB306B950000A19110 /* PrayerLiveActivityExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		769044D22FBE1B7100B486B9 /* AzaanQiblaTasbeeh */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 769044F62FBE1B7200B486B9 /* Build configuration list for PBXNativeTarget "AzaanQiblaTasbeeh" */;
@@ -174,6 +245,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				762DDCDD306B950100A19110 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				769044D52FBE1B7100B486B9 /* AzaanQiblaTasbeeh */,
@@ -244,6 +316,9 @@
 				LastSwiftUpdateCheck = 2650;
 				LastUpgradeCheck = 2650;
 				TargetAttributes = {
+					762DDCCA306B950000A19110 = {
+						CreatedOnToolsVersion = 26.5;
+					};
 					769044D22FBE1B7100B486B9 = {
 						CreatedOnToolsVersion = 26.5;
 					};
@@ -279,11 +354,19 @@
 				769044D22FBE1B7100B486B9 /* AzaanQiblaTasbeeh */,
 				769044E12FBE1B7200B486B9 /* AzaanQiblaTasbeehTests */,
 				769044EB2FBE1B7200B486B9 /* AzaanQiblaTasbeehUITests */,
+				762DDCCA306B950000A19110 /* PrayerLiveActivityExtension */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		762DDCC9306B950000A19110 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		769044D12FBE1B7100B486B9 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -308,10 +391,19 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		762DDCC7306B950000A19110 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				762DDCEB306B977F00A19110 /* PrayerActivityAttributes.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		769044CF2FBE1B7100B486B9 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				762DDCE4306B959800A19110 /* PrayerActivityAttributes.swift in Sources */,
 				769045082FBE1E5600B486B9 /* PrayerTimesView.swift in Sources */,
 				7690470F2FBE2E4100B486B9 /* TasbeehTabView.swift in Sources */,
 				769045062FBE1E0900B486B9 /* UserLocationProvider.swift in Sources */,
@@ -323,6 +415,7 @@
 				769046FD2FBE288800B486B9 /* QiblaDirectionTabView.swift in Sources */,
 				769047172FBE648D00B486B9 /* PrayerTimesViewModel.swift in Sources */,
 				7690471D2FBE64C600B486B9 /* TasbeehTabViewModel.swift in Sources */,
+				762DDCEA306B969A00A19110 /* PrayerActivityManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -343,6 +436,11 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		762DDCDD306B950100A19110 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 762DDCCA306B950000A19110 /* PrayerLiveActivityExtension */;
+			targetProxy = 762DDCDC306B950100A19110 /* PBXContainerItemProxy */;
+		};
 		769044E42FBE1B7200B486B9 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 769044D22FBE1B7100B486B9 /* AzaanQiblaTasbeeh */;
@@ -356,6 +454,68 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		762DDCE1306B950100A19110 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9Q57L84LX;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PrayerLiveActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PrayerLiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haiga.AzaanQiblahTasbeeh.PrayerLiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		762DDCE2306B950100A19110 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = A9Q57L84LX;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PrayerLiveActivity/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = PrayerLiveActivity;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.haiga.AzaanQiblahTasbeeh.PrayerLiveActivity;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 		769044F42FBE1B7200B486B9 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -483,17 +643,18 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = A9Q57L84LX;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Location is used to determine the prayer times for current city";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -517,17 +678,18 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = A9Q57L84LX;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Location is used to determine the prayer times for current city";
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -632,6 +794,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		762DDCE0306B950100A19110 /* Build configuration list for PBXNativeTarget "PrayerLiveActivityExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				762DDCE1306B950100A19110 /* Debug */,
+				762DDCE2306B950100A19110 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		769044CE2FBE1B7100B486B9 /* Build configuration list for PBXProject "AzaanQiblaTasbeeh" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
